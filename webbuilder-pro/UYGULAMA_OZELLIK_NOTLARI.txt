@@ -1,0 +1,47 @@
+WEBBUILDER PRO - GUNCEL OZELLIK NOTLARI
+Tarih: 2026-05-08
+
+1) BILESEN VE SABLON SAYILARI
+- Toplam component karti: 55
+- Sektorel sablonlar: 8 (once 6 idi)
+- Yeni eklenen sablonlar: Klinik, Egitim
+- Yeni component paketi: Pro Plus Pack (8 component)
+
+2) STABILITE IYILESTIRMELERI
+- CSS bloguna yanlislikla karisan template kodlari temizlendi.
+- Componentlerin "Bilinmeyen tip" hatasina dusmesine neden olan eksik template eslesmeleri giderildi.
+- Super Fonksiyonel kartlarin template karsiliklari eklendi.
+- Sidebar sayaclari (category-count) gercek duruma gore guncellendi.
+
+3) GELISMIS SAG PROPERTY PANELI
+Panel secilen component icin gelismis kontroller sunar.
+35+ ozellestirme ozelligi tek panelde:
+- Boyut: width, height, min-height, max-width
+- Konum: position, top, left, z-index
+- Renk: arka plan, metin, kenarlik, golge rengi
+- Metin: font-size, line-height, letter-spacing, font-family, font-weight, text-transform, text-align
+- Box model: padding-top/right/bottom/left, margin-top/right/bottom/left
+- Efekt: border-width, border-radius, opacity, rotate, scale, blur
+- Duzen: display, flex-direction, gap, justify-content, align-items, overflow
+- Medya paneli: secili bileşen medya iceriyorsa ilgili kontroller otomatik acilir
+
+4) MEDYA DEGISIM PANELI (IMAGE + VIDEO)
+- Image component:
+  - URL ile resim degistirme
+  - Dosyadan resim secip degistirme
+- Video component:
+  - URL ile video/iframe kaynagi degistirme
+  - Dosyadan video secip degistirme
+
+5) YENI / DOGRULANMIS TEMPLATE ID LISTESI
+- Sablon genisletmeleri: clinic, education
+- Super fonksiyonel: livecounter, interactivebutton, messageform, liveclock, countdown, socialstats, chatbubble, progressbar, emailcapture, videoplayer
+- Pro Plus Pack: loginpanel, signupform, featurelist, kpirow, roadmap, eventcard, comparisontable, testimonialcarousel
+
+6) KULLANIM OZETI
+- Component sec -> sag panelden stil/duzen/efekt/medya ayarlarini degistir.
+- Image/video iceren component secildiginde medya paneli otomatik gorunur.
+- Tum degisiklikler mevcut autosave akisiyla kaydedilir.
+
+7) NOT
+- Uygulama yapisi tek dosya (`proje.html`) uzerinden calisacak sekilde stabil hale getirildi.

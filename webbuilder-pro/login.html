@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WebBuilderpro - Giriş</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Righteous&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+@keyframes rgb{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0px);}
+  50%{transform:translateY(-18px);}
+}
+@keyframes pulse{
+  0%,100%{opacity:0.4;transform:scale(1);}
+  50%{opacity:0.8;transform:scale(1.05);}
+}
+@keyframes shimmer{
+  0%,70%,100%{background-position:-300% center;}
+  35%{background-position:300% center;}
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%,60%{transform:translateX(-8px);}
+  40%,80%{transform:translateX(8px);}
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,#00C4CC,#3b82f6,#7D2AE8,#a855f7,#00C4CC,#06b6d4,#7D2AE8);
+  background-size:400% 400%;
+  animation:rgb 6s ease infinite;
+  display:flex;align-items:center;justify-content:center;
+  overflow-x:hidden;overflow-y:auto;position:relative;
+}
+
+.bg-orb{
+  position:fixed;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,0.12),transparent);
+  animation:pulse 4s ease infinite;
+}
+.bg-orb:nth-child(1){width:400px;height:400px;top:-100px;left:-100px;animation-delay:0s;}
+.bg-orb:nth-child(2){width:300px;height:300px;bottom:-80px;right:-80px;animation-delay:1.5s;}
+.bg-orb:nth-child(3){width:200px;height:200px;top:40%;right:20%;animation-delay:3s;}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:24px;
+  padding:42px 40px;
+  width:100%;max-width:440px;
+  animation:slideUp 0.6s ease;
+  position:relative;z-index:10;
+}
+
+.logo{text-align:center;margin-bottom:32px;}
+.logo-text{
+  font-family:'Orbitron',sans-serif;
+  font-size:28px;font-weight:900;
+  background:linear-gradient(90deg,#ff2d55,#ff9500,#ffcc00,#34c759,#00c7be,#0a84ff,#5e5ce6,#ff2d55);
+  background-size:500% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 3.5s linear infinite;
+  letter-spacing:2.5px;
+  text-transform:none;
+  text-shadow:0 0 24px rgba(255,255,255,0.35);
+}
+.logo-text .pro-small{
+  font-size:.72em;
+  vertical-align:top;
+  margin-left:1px;
+}
+.logo-sub{color:rgba(255,255,255,0.65);font-size:13px;margin-top:6px;}
+
+.tabs{display:flex;gap:0;margin-bottom:30px;background:rgba(0,0,0,0.25);border-radius:12px;padding:4px;}
+.tab{flex:1;padding:10px;text-align:center;border:none;background:none;color:rgba(255,255,255,0.6);font-weight:700;font-size:14px;cursor:pointer;border-radius:9px;transition:all 0.25s;}
+.tab.active{
+  background:linear-gradient(135deg,#00C4CC,#7D2AE8);
+  color:white;
+}
+
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);margin-bottom:7px;text-transform:uppercase;letter-spacing:0.8px;}
+.form-input{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:11px;color:white;font-size:15px;
+  transition:all 0.2s;outline:none;
+}
+.form-input::placeholder{color:rgba(255,255,255,0.35);}
+.form-input:focus{
+  border-color:rgba(0,196,204,0.7);
+  background:rgba(255,255,255,0.15);
+  box-shadow:0 0 0 3px rgba(0,196,204,0.15);
+}
+.form-input.error{
+  border-color:rgba(239,68,68,0.8);
+  animation:shake 0.4s ease;
+}
+
+.pw-wrap{position:relative;}
+.pw-toggle{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:18px;
+  transition:color 0.2s;
+}
+.pw-toggle:hover{color:white;}
+
+.error-msg{
+  background:rgba(239,68,68,0.2);
+  border:1px solid rgba(239,68,68,0.4);
+  border-radius:9px;padding:10px 14px;
+  color:#fca5a5;font-size:13px;font-weight:600;
+  margin-bottom:16px;display:none;
+  animation:slideUp 0.3s ease;
+}
+.error-msg.show{display:block;}
+
+.success-msg{
+  background:rgba(16,185,129,0.2);
+  border:1px solid rgba(16,185,129,0.4);
+  border-radius:9px;padding:10px 14px;
+  color:#6ee7b7;font-size:13px;font-weight:600;
+  margin-bottom:16px;display:none;
+  animation:slideUp 0.3s ease;
+}
+.success-msg.show{display:block;}
+
+.btn-main{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,#00C4CC,#3b82f6,#7D2AE8);
+  background-size:300% 100%;
+  animation:rgb 4s ease infinite;
+  border:none;border-radius:12px;
+  color:white;font-size:16px;font-weight:800;
+  cursor:pointer;transition:transform 0.2s,opacity 0.2s;
+  margin-top:6px;letter-spacing:0.5px;
+}
+.btn-main:hover{transform:scale(1.02);}
+.btn-main:active{transform:scale(0.98);}
+
+.bottom-link{
+  text-align:center;margin-top:20px;
+  color:rgba(255,255,255,0.55);font-size:13px;
+}
+.bottom-link a{color:#00C4CC;font-weight:700;cursor:pointer;text-decoration:none;}
+.bottom-link a:hover{color:white;}
+
+.form-panel{display:none;}
+.form-panel.active{display:block;}
+
+.pw-strength{margin-top:6px;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);overflow:hidden;}
+.pw-strength-bar{height:100%;border-radius:2px;transition:width 0.3s,background 0.3s;width:0%;}
+
+/* ═══════════════════════════════════════
+   MOBİL UYUMLULUK
+═══════════════════════════════════════ */
+
+/* Genel dokunmatik iyileştirme */
+*{-webkit-tap-highlight-color:transparent;}
+input,button,textarea{font-size:16px!important;} /* iOS zoom engellemek için */
+
+/* Tablet (768px ve altı) */
+@media(max-width:768px){
+  body{
+    align-items:flex-start;
+    padding:20px 16px 40px;
+    overflow-y:auto;
+    min-height:100vh;
+  }
+  .card{
+    padding:32px 24px;
+    border-radius:20px;
+    margin-top:20px;
+  }
+  .logo-text{font-size:24px;letter-spacing:1.5px;}
+  .logo-sub{font-size:12px;}
+  .tabs{margin-bottom:24px;}
+  .tab{padding:11px 8px;font-size:13px;}
+  .form-input{padding:14px 14px;font-size:16px!important;}
+  .btn-main{padding:15px;font-size:15px;}
+  .bg-orb:nth-child(1){width:250px;height:250px;}
+  .bg-orb:nth-child(2){width:200px;height:200px;}
+  .bg-orb:nth-child(3){width:150px;height:150px;}
+}
+
+/* Telefon (480px ve altı) */
+@media(max-width:480px){
+  body{padding:12px 12px 32px;}
+  .card{
+    padding:28px 18px;
+    border-radius:18px;
+    margin-top:12px;
+  }
+  .logo{margin-bottom:24px;}
+  .logo-text{font-size:22px;letter-spacing:1px;}
+  .tabs{gap:0;padding:3px;}
+  .tab{padding:10px 6px;font-size:12px;}
+  .form-group{margin-bottom:14px;}
+  .form-label{font-size:10px;}
+  .form-input{
+    padding:13px 12px;
+    border-radius:10px;
+    font-size:16px!important;
+  }
+  .pw-toggle{font-size:16px;right:12px;}
+  .btn-main{
+    padding:14px;
+    font-size:15px;
+    border-radius:11px;
+    margin-top:4px;
+    /* Dokunma alanını büyüt */
+    min-height:48px;
+  }
+  .bottom-link{font-size:12px;margin-top:16px;}
+  .error-msg,.success-msg{font-size:12px;padding:9px 12px;}
+  .bg-orb{display:none;} /* Performans için küçük ekranda gizle */
+}
+
+/* Çok küçük telefon (360px altı) */
+@media(max-width:360px){
+  body{padding:8px 8px 24px;}
+  .card{padding:22px 14px;margin-top:8px;}
+  .logo-text{font-size:19px;}
+  .tab{font-size:11px;padding:9px 4px;}
+}
+
+/* Yüksek DPI ekranlar için keskinlik */
+@media(-webkit-min-device-pixel-ratio:2),(min-resolution:192dpi){
+  .card{border-width:0.5px;}
+}
+
+/* Klavye açıldığında kart görünür kalsın */
+@media(max-height:600px){
+  body{align-items:flex-start;padding-top:8px;}
+  .logo{margin-bottom:16px;}
+  .logo-text{font-size:20px;}
+  .logo-sub{display:none;}
+  .form-group{margin-bottom:10px;}
+  .tabs{margin-bottom:16px;}
+}
+
+/* DÖNDÜRME UYARISI */
+#rotateWarning {
+    display:none;position:fixed;inset:0;z-index:999999;
+    background:linear-gradient(135deg,#0a0018,#1a0035,#0a0018);
+    flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:32px;
+}
+#rotateWarning.show {display:flex;}
+.rotate-icon{font-size:64px;margin-bottom:18px;animation:rotatePhone 2s ease-in-out infinite;}
+@keyframes rotatePhone{
+    0%{transform:rotate(0deg) scale(1);}
+    30%{transform:rotate(-90deg) scale(0.9);}
+    60%{transform:rotate(-90deg) scale(1.05);}
+    100%{transform:rotate(0deg) scale(1);}
+}
+.rotate-title{font-size:20px;font-weight:800;
+    background:linear-gradient(90deg,#00cfff,#a855f7,#ff0080);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:10px;}
+.rotate-sub{color:rgba(255,255,255,0.55);font-size:13px;line-height:1.6;max-width:260px;}
+.rotate-bar{width:80px;height:3px;background:linear-gradient(90deg,#00cfff,#a855f7);
+    border-radius:2px;margin:18px auto 0;animation:barPulse 1.5s ease infinite;}
+@keyframes barPulse{0%,100%{opacity:0.4;width:60px;}50%{opacity:1;width:100px;}}
+
+</style>
+</head>
+<body>
+
+<div id="rotateWarning">
+  <div class="rotate-icon">📱</div>
+  <div class="rotate-title">Telefonunuzu Çevirin</div>
+  <div class="rotate-sub">Daha iyi deneyim için lütfen telefonunuzu <strong style="-webkit-text-fill-color:white;color:white;">yatay konuma</strong> getirin.</div>
+  <div class="rotate-bar"></div>
+</div>
+
+
+<div class="bg-orb"></div>
+<div class="bg-orb"></div>
+<div class="bg-orb"></div>
+
+<div class="card">
+  <div class="logo">
+    <div class="logo-text">WebBuilder<span class="pro-small">pro</span></div>
+    <div class="logo-sub">Profesyonel website oluşturucu</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabGiris" onclick="switchTab('giris')">🔑 Giriş Yap</button>
+    <button class="tab" id="tabKayit" onclick="switchTab('kayit')">✨ Kayıt Ol</button>
+  </div>
+
+  <div class="form-panel active" id="panelGiris">
+    <div class="error-msg" id="girisError"></div>
+    <div class="success-msg" id="girisSuccess"></div>
+
+    <div class="form-group">
+      <label class="form-label">👤 Ad Soyad</label>
+      <input class="form-input" id="girisAd" type="text" placeholder="Adınızı girin" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">🔒 Şifre</label>
+      <div class="pw-wrap">
+        <input class="form-input" id="girisSifre" type="password" placeholder="Şifrenizi girin" autocomplete="current-password">
+        <button class="pw-toggle" onclick="togglePw('girisSifre',this)">👁️</button>
+      </div>
+    </div>
+    <button class="btn-main" onclick="girisYap()">🚀 Giriş Yap</button>
+    <div class="bottom-link">
+      Hesabın yok mu? <a onclick="switchTab('kayit')">Kayıt Ol</a>
+    </div>
+  </div>
+
+  <div class="form-panel" id="panelKayit">
+    <div class="error-msg" id="kayitError"></div>
+    <div class="success-msg" id="kayitSuccess"></div>
+
+    <div class="form-group">
+      <label class="form-label">👤 Ad Soyad</label>
+      <input class="form-input" id="kayitAd" type="text" placeholder="Adınız ve soyadınız" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">📧 E-Posta</label>
+      <input class="form-input" id="kayitEmail" type="email" placeholder="ornek@email.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label class="form-label">🔒 Şifre</label>
+      <div class="pw-wrap">
+        <input class="form-input" id="kayitSifre" type="password" placeholder="Şifrenizi belirleyin" oninput="sifreGuc(this)" autocomplete="new-password">
+        <button class="pw-toggle" onclick="togglePw('kayitSifre',this)">👁️</button>
+      </div>
+      <div class="pw-strength"><div class="pw-strength-bar" id="sifreBar"></div></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">🔒 Şifre Tekrar</label>
+      <div class="pw-wrap">
+        <input class="form-input" id="kayitSifreTekrar" type="password" placeholder="Şifreyi tekrar girin" autocomplete="new-password">
+        <button class="pw-toggle" onclick="togglePw('kayitSifreTekrar',this)">👁️</button>
+      </div>
+    </div>
+    <div class="form-group" id="verifyCodeGroup" style="display:none">
+      <label class="form-label">✉️ E-Posta Doğrulama Kodu (6 karakter)</label>
+      <input class="form-input" id="kayitKod" type="text" placeholder="Örn: H4S!1Q" maxlength="6" autocomplete="one-time-code" style="text-transform:uppercase">
+    </div>
+    <button class="btn-main" id="kayitMainBtn" onclick="kayitOl()">✨ Kayıt Ol ve Kod Gönder</button>
+    <button class="btn-main" id="verifyBtn" onclick="koduDogrula()" style="display:none;margin-top:10px">✅ Kodu Doğrula ve Hesabı Aç</button>
+    <div class="bottom-link">
+      Zaten hesabın var mı? <a onclick="switchTab('giris')">Giriş Yap</a>
+    </div>
+  </div>
+
+  <!-- GELİŞMİŞ SUNUCU BAĞLANTI AYARLARI -->
+  <div style="margin-top:20px; border-top:1px solid rgba(255,255,255,0.12); padding-top:15px;">
+    <div style="display:flex; justify-content:center; align-items:center; gap:6px; color:rgba(255,255,255,0.45); font-size:11px; cursor:pointer;" onclick="toggleServerSettings()">
+      <span>⚙️ Gelişmiş Sunucu Bağlantı Ayarları</span>
+    </div>
+    <div id="serverSettingsPanel" style="display:none; margin-top:10px; text-align:left; animation:slideUp 0.3s ease;">
+      <label class="form-label" style="font-size:10px; color:rgba(255,255,255,0.6); margin-bottom:4px;">Arka Uç Sunucu Adresi (API URL)</label>
+      <div style="display:flex; gap:6px;">
+        <input class="form-input" id="serverUrlInput" style="padding:8px 10px; font-size:12.5px!important; flex:1; height:34px;" placeholder="Örn: http://127.0.0.1:8080">
+        <button class="btn-main" style="width:auto; margin:0; padding:0 12px; font-size:11.5px; height:34px; line-height:34px; display:flex; align-items:center;" onclick="saveServerUrl()">Kaydet</button>
+      </div>
+      <div style="font-size:10px; color:rgba(255,255,255,0.4); margin-top:5px; line-height:1.4;">
+        Boş bırakırsanız mevcut site adresi (veya localhost) varsayılan olarak kullanılır. GitHub Pages üzerinde çalışırken kendi sunucu IP veya URL adresinizi buraya girmeniz gerekir.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function $(id){return document.getElementById(id);}
+function showError(id,msg){const el=$(id);el.textContent='❌ '+msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4000);}
+function showSuccess(id,msg){const el=$(id);el.textContent='✅ '+msg;el.classList.add('show');}
+function clearMsgs(){['girisError','girisSuccess','kayitError','kayitSuccess'].forEach(id=>{const e=$(id);if(e){e.classList.remove('show');}});}
+function resetVerifyUI(){pendingVerificationEmail='';$('verifyCodeGroup').style.display='none';$('verifyBtn').style.display='none';$('kayitMainBtn').textContent='✨ Kayıt Ol ve Kod Gönder';$('kayitKod').value='';}
+function switchTab(tab){clearMsgs();if(tab==='giris'){$('tabGiris').classList.add('active');$('tabKayit').classList.remove('active');$('panelGiris').classList.add('active');$('panelKayit').classList.remove('active');}else{$('tabKayit').classList.add('active');$('tabGiris').classList.remove('active');$('panelKayit').classList.add('active');$('panelGiris').classList.remove('active');resetVerifyUI();}}
+function togglePw(inputId,btn){const inp=$(inputId);if(inp.type==='password'){inp.type='text';btn.textContent='🙈';}else{inp.type='password';btn.textContent='👁️';}}
+function sifreGuc(inp){const v=inp.value;const bar=$('sifreBar');let guc=0;if(v.length>=6)guc+=25;if(v.length>=10)guc+=25;if(/[A-Z]/.test(v))guc+=25;if(/[0-9!@#$%^&*]/.test(v))guc+=25;bar.style.width=guc+'%';if(guc<=25)bar.style.background='#ef4444';else if(guc<=50)bar.style.background='#f97316';else if(guc<=75)bar.style.background='#eab308';else bar.style.background='#10b981';}
+// DYNAMIC HOST AND API RESOLVER
+let API_BASE = '';
+function updateApiBase() {
+  const saved = localStorage.getItem('wb_server_url');
+  if (saved) {
+    API_BASE = saved.replace(/\/$/, ''); // strip trailing slash
+    if ($('serverUrlInput')) {
+      $('serverUrlInput').value = API_BASE;
+    }
+    return;
+  }
+  
+  const host = window.location.hostname;
+  const isAiStudioSandbox = host.includes('run.app') || host.includes('googleusercontent.com') || host.includes('aistudio');
+  
+  if (isAiStudioSandbox) {
+    API_BASE = ''; // relative proxy for AI Studio sandbox / server
+  } else {
+    API_BASE = 'http://127.0.0.1:8080'; // default local python backend for GitHub Pages, local files, independent servers
+  }
+  
+  if ($('serverUrlInput')) {
+    $('serverUrlInput').value = '';
+  }
+}
+
+function toggleServerSettings() {
+  const panel = $('serverSettingsPanel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveServerUrl() {
+  const url = $('serverUrlInput').value.trim();
+  if (url) {
+    localStorage.setItem('wb_server_url', url);
+    showSuccess('girisSuccess', 'Sunucu bağlantı adresi başarıyla kaydedildi!');
+    showSuccess('kayitSuccess', 'Sunucu bağlantı adresi başarıyla kaydedildi!');
+  } else {
+    localStorage.removeItem('wb_server_url');
+    showSuccess('girisSuccess', 'Varsayılan sunucu adresine geri dönüldü!');
+    showSuccess('kayitSuccess', 'Varsayılan sunucu adresine geri dönüldü!');
+  }
+  updateApiBase();
+}
+
+// Initial configuration
+updateApiBase();
+
+let pendingVerificationEmail = '';
+
+async function api(path,method='GET',data=null,token=''){
+  const opts = {method,headers:{'Content-Type':'application/json'}};
+  if(token){opts.headers.Authorization='Bearer '+token;}
+  if(data){opts.body=JSON.stringify(data);}
+  try {
+    const res = await fetch(API_BASE+path,opts);
+    const body = await res.json().catch(()=>({ok:false,message:'Sunucu geçersiz yanıt verdi veya JSON hatası oluştu'}));
+    if(!res.ok){throw new Error(body.message||'İşlem başarısız');}
+    return body;
+  } catch (err) {
+    console.error('API Error details:', err);
+    throw new Error(err.message || 'Sunucuya bağlanılamadı. Lütfen sunucunun (server.py) açık olduğundan ve bağlantı adresinizin doğru olduğundan emin olun!');
+  }
+}
+
+async function kayitOl(){
+  const ad=$('kayitAd').value.trim();
+  const email=$('kayitEmail').value.trim();
+  const sifre=$('kayitSifre').value;
+  const tekrar=$('kayitSifreTekrar').value;
+  if(!ad){$('kayitAd').classList.add('error');setTimeout(()=>$('kayitAd').classList.remove('error'),1000);return showError('kayitError','Lütfen adınızı girin!');}
+  if(!email||!email.includes('@')){$('kayitEmail').classList.add('error');setTimeout(()=>$('kayitEmail').classList.remove('error'),1000);return showError('kayitError','Geçerli bir e-posta girin!');}
+  if(sifre.length<6){$('kayitSifre').classList.add('error');setTimeout(()=>$('kayitSifre').classList.remove('error'),1000);return showError('kayitError','Şifre en az 6 karakter olmalı!');}
+  if(sifre!==tekrar){$('kayitSifreTekrar').classList.add('error');setTimeout(()=>$('kayitSifreTekrar').classList.remove('error'),1000);return showError('kayitError','Şifreler uyuşmuyor!');}
+  try{
+    const resp = await api('/api/register/start','POST',{ad,email,sifre});
+    pendingVerificationEmail = resp.email || email.toLowerCase();
+    $('verifyCodeGroup').style.display='block';
+    $('verifyBtn').style.display='block';
+    $('kayitMainBtn').textContent='🔁 Kodu Yeniden Gönder';
+    $('kayitKod').focus();
+    let msg = 'Kod e-postana gönderildi. Kodu yazıp doğrula.';
+    if(resp.dev_code){ msg += ` (Geliştirme kodu: <b>${resp.dev_code}</b>)`; }
+    showSuccess('kayitSuccess',msg);
+  }catch(err){
+    showError('kayitError',err.message||'Kayıt sırasında bir hata oluştu. Sunucu açık olduğundan emin olun.');
+  }
+}
+
+async function koduDogrula(){
+  const code = $('kayitKod').value.trim().toUpperCase();
+  const email = pendingVerificationEmail || $('kayitEmail').value.trim().toLowerCase();
+  const ad = $('kayitAd').value.trim();
+  if(!email){return showError('kayitError','Önce kayıt formunu doldurup kod gönderin.');}
+  if(code.length!==6){return showError('kayitError','6 karakter doğrulama kodunu girin.');}
+  try{
+    await api('/api/register/verify','POST',{email,code});
+    $('kayitSifre').value='';
+    $('kayitSifreTekrar').value='';
+    $('kayitKod').value='';
+    $('verifyCodeGroup').style.display='none';
+    $('verifyBtn').style.display='none';
+    $('kayitMainBtn').textContent='✨ Kayıt Ol ve Kod Gönder';
+    showSuccess('kayitSuccess',`"${ad}" hesabı başarıyla doğrulandı! Şimdi giriş yapabilirsin.`);
+    setTimeout(()=>{switchTab('giris');$('girisAd').value=ad;},1600);
+  }catch(err){
+    showError('kayitError',err.message||'Kod doğrulanamadı.');
+  }
+}
+
+async function girisYap(){
+  const ad=$('girisAd').value.trim();
+  const sifre=$('girisSifre').value;
+  if(!ad){$('girisAd').classList.add('error');setTimeout(()=>$('girisAd').classList.remove('error'),1000);return showError('girisError','Lütfen adınızı girin!');}
+  if(!sifre){$('girisSifre').classList.add('error');setTimeout(()=>$('girisSifre').classList.remove('error'),1000);return showError('girisError','Lütfen şifrenizi girin!');}
+  try{
+    const resp = await api('/api/login','POST',{ad,sifre});
+    $('girisSifre').value='';
+    localStorage.setItem('wb_token',resp.token);
+    localStorage.setItem('wb_loggedIn',JSON.stringify(resp.user));
+    showSuccess('girisSuccess',`Hoş geldin, ${resp.user.ad}! Yönlendiriliyorsun...`);
+    setTimeout(()=>location.href='index.html',1200);
+  }catch(err){
+    $('girisAd').classList.add('error');$('girisSifre').classList.add('error');
+    setTimeout(()=>{$('girisAd').classList.remove('error');$('girisSifre').classList.remove('error');},1000);
+    const errEl=$('girisError');
+    errEl.innerHTML='❌ <b>Giriş Başarısız!</b><br><span style="font-size:12px;opacity:0.85;display:block;margin-top:4px;">' + err.message + '</span>';
+    errEl.classList.add('show');
+    document.querySelector('.card').style.animation='none';document.querySelector('.card').offsetHeight;document.querySelector('.card').style.animation='';
+    return;
+  }
+}
+
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if($('panelGiris').classList.contains('active'))girisYap();else kayitOl();});
+async function checkSession(){
+  const token = localStorage.getItem('wb_token');
+  if(!token) return;
+  try{
+    const resp = await api('/api/me','GET',null,token);
+    localStorage.setItem('wb_loggedIn',JSON.stringify(resp.user));
+    location.href='index.html';
+  }catch(_){
+    localStorage.removeItem('wb_token');
+    localStorage.removeItem('wb_loggedIn');
+  }
+}
+// Sunucuyu arka planda başlat (VBScript ile)
+async function sunucuyuBaslatVeBekle() {
+  const isLocal = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (!isLocal && !localStorage.getItem('wb_server_url')) {
+    // remote environment (e.g. GitHub Pages or AI Studio sandbox without custom saved API URL), skip freezing background boot process
+    return;
+  }
+
+  const checkUrl = (API_BASE || window.location.origin) + '/api/me';
+
+  // Önce sunucu zaten açık mı diye kontrol et
+  try {
+    await fetch(checkUrl, { method: 'GET', signal: AbortSignal.timeout(800) });
+    return; // Zaten açık, bir şey yapma
+  } catch(e) {}
+
+  if (!isLocal) {
+    // Remote context, don't try local launcher waiting
+    return;
+  }
+
+  // Sunucunun açılmasını bekle (max 8 saniye)
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;';
+  overlay.innerHTML = '<div style="color:white;font-size:18px;font-weight:700;">⚙️ Sunucu başlatılıyor...</div><div style="color:rgba(255,255,255,0.6);font-size:13px;">Lütfen bekleyin</div>';
+  document.body.appendChild(overlay);
+
+  for(let i = 0; i < 16; i++) {
+    await new Promise(r => setTimeout(r, 500));
+    try {
+      await fetch(checkUrl, { method: 'GET', signal: AbortSignal.timeout(400) });
+      overlay.remove();
+      return;
+    } catch(e) {}
+  }
+  overlay.innerHTML = '<div style="color:#fca5a5;font-size:16px;font-weight:700;">❌ Sunucu başlatılamadı</div><div style="color:rgba(255,255,255,0.6);font-size:13px;">SUNUCU_BASLAT.bat\'ı manuel çalıştırın</div>';
+  setTimeout(() => overlay.remove(), 3000);
+}
+
+// Sayfa açılınca sunucuyu kontrol et ve başlat
+(async () => {
+  // Sync input value on initial load if element exists
+  if ($('serverUrlInput')) {
+    $('serverUrlInput').value = localStorage.getItem('wb_server_url') || '';
+  }
+  await sunucuyuBaslatVeBekle();
+  checkSession();
+})();
+
+function checkOrientation() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const isMobile = w <= 600 || /Android|iPhone|iPod/i.test(navigator.userAgent);
+    const isPortrait = h > w;
+    const el = document.getElementById('rotateWarning');
+    if(!el) return;
+    if(isMobile && isPortrait) { el.classList.add('show'); }
+    else { el.classList.remove('show'); }
+}
+checkOrientation();
+window.addEventListener('resize', checkOrientation);
+window.addEventListener('orientationchange', () => setTimeout(checkOrientation, 300));
+
+// TÜM TIKLAMA SESİ
+document.addEventListener('click', function() {
+    const clickSound = new Audio('tiklama.mp3');
+    clickSound.volume = 0.4;
+    clickSound.play().catch(() => {});
+});
+
+</script>
+</body>
+</html>

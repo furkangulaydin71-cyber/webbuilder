@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>WebBuilder Pro - Ana Menü</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* SIYAH SÜRÜM (6FF - Başlangıç) */
+        
+
+        /* RGB ANİMASYONLU SÜRÜM (F9G - Premium) */
+        .app-container.version-F9G {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* EPİK GEÇİŞ ANİMASYONU */
+        .transition-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, #667eea, #764ba2, #f093fb, #4facfe, #667eea);
+            background-size: 200% 200%;
+            animation: rotateGradient 2s linear infinite;
+            z-index: 99999;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .transition-overlay.active {
+            animation: explodeCircle 1.5s ease-out forwards, rotateGradient 1.5s linear infinite;
+            opacity: 1;
+        }
+
+        @keyframes explodeCircle {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                width: 300vmax;
+                height: 300vmax;
+                opacity: 0.95;
+            }
+        }
+
+        @keyframes rotateGradient {
+            0% { background-position: 0% 50%; transform: translate(-50%, -50%) rotate(0deg); }
+            100% { background-position: 100% 50%; transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Parçacık efekti */
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100000;
+            animation: particleFloat 2s ease-out forwards;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            transition: all 1s ease;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: rgba(20, 20, 20, 0.95);
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+        }
+
+        .version-F9G .sidebar {
+            background: linear-gradient(135deg, rgba(102,126,234,0.3), rgba(118,75,162,0.3), rgba(240,147,251,0.3), rgba(79,172,254,0.3));
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            border-right: 2px solid rgba(139, 92, 246, 0.7);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+
+        /* Üst Toolbar */
+        .top-toolbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 15px 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .toolbar-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(30, 30, 30, 0.9);
+            border: 2px solid #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 20px;
+            position: relative;
+        }
+
+        .toolbar-icon:hover {
+            background: rgba(50, 50, 50, 0.9);
+            border-color: #8b5cf6;
+            transform: scale(1.05);
+        }
+
+        .version-F9G .toolbar-icon {
+            background: linear-gradient(135deg, rgba(102,126,234,0.4), rgba(118,75,162,0.4), rgba(240,147,251,0.4));
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+            border-color: rgba(139, 92, 246, 0.7);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .version-F9G .toolbar-icon:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.7);
+            transform: scale(1.1);
+        }
+
+        .download-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .download-badge.active {
+            display: block;
+            animation: pulse 1s infinite;
+        }
+
+        /* İndirmeler Paneli */
+        .downloads-panel {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            width: 350px;
+            max-height: 500px;
+            background: rgba(20, 20, 20, 0.98);
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            display: none;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .downloads-panel.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .version-F9G .downloads-panel {
+            background: linear-gradient(135deg, rgba(102,126,234,0.3), rgba(118,75,162,0.3), rgba(240,147,251,0.3));
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+            border-color: rgba(139, 92, 246, 0.8);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .downloads-panel h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-item {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #8b5cf6;
+        }
+
+        .version-F9G .download-item {
+            background: linear-gradient(135deg, rgba(102,126,234,0.25), rgba(118,75,162,0.25), rgba(240,147,251,0.25));
+            background-size: 200% 200%;
+            animation: gradientShift 12s ease infinite;
+            border-left: 3px solid rgba(139, 92, 246, 0.8);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .download-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .download-item-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .download-item-status {
+            font-size: 11px;
+            padding: 3px 8px;
+            background: #10b981;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .download-item-status.downloading {
+            background: #f59e0b;
+        }
+
+        .download-item-info {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .download-item-progress {
+            height: 4px;
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .download-item-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .empty-downloads {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-downloads-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .version-F9G .sidebar-header {
+            background: linear-gradient(135deg, rgba(102,126,234,0.25), rgba(118,75,162,0.25));
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite, pulse 2s ease infinite;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.8);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .logo .pro-small {
+            font-size: 0.72em;
+            vertical-align: top;
+            margin-left: 1px;
+        }
+
+        .version-info {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .version-F9G .version-info {
+            color: #a78bfa;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-left-color: #667eea;
+        }
+
+        .nav-item.active {
+            background: rgba(139, 92, 246, 0.2);
+            color: #fff;
+            border-left: 4px solid #8b5cf6;
+            box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.3);
+        }
+
+        .version-F9G .nav-item:hover {
+            background: linear-gradient(90deg, rgba(102,126,234,0.3), rgba(118,75,162,0.3), rgba(240,147,251,0.3));
+            background-size: 200% 100%;
+            animation: gradientShift 5s ease infinite;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            border-left-color: rgba(139, 92, 246, 0.9);
+        }
+        
+        .version-F9G .nav-item.active {
+            background: linear-gradient(90deg, rgba(102,126,234,0.4), rgba(118,75,162,0.4), rgba(240,147,251,0.4));
+            background-size: 200% 100%;
+            animation: gradientShift 5s ease infinite;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.6);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .version-F9G .main-content {
+            background: linear-gradient(135deg, rgba(102,126,234,0.15), rgba(118,75,162,0.15), rgba(240,147,251,0.15), rgba(79,172,254,0.15));
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Şablonlar Grid */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .template-card {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #333;
+            position: relative;
+        }
+
+        .template-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .version-F9G .template-card {
+            background: rgba(50, 50, 80, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .version-F9G .template-card:hover {
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .template-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .template-info {
+            padding: 20px;
+        }
+
+        .template-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .template-desc {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .template-locked {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .lock-icon {
+            font-size: 48px;
+        }
+
+        .unlock-text {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        /* Sürüm Kartları */
+        .version-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .version-card {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #333;
+            transition: all 0.3s;
+        }
+
+        .version-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+
+        .version-F9G .version-card {
+            background: rgba(50, 50, 80, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .version-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #667eea;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .version-badge.current {
+            background: #10b981;
+        }
+
+        .version-badge.premium {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+        }
+
+        .version-badge.coming {
+            background: #6b7280;
+        }
+
+        .version-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .version-description {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .download-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            background: #7c3aed;
+            transform: scale(1.05);
+        }
+
+        .download-btn:disabled {
+            background: #4b5563;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        /* Basit Website Yapıcı */
+        .simple-builder {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .code-editor {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            min-height: 400px;
+            color: #0f0;
+            overflow: auto;
+        }
+
+        .code-editor textarea {
+            width: 100%;
+            min-height: 350px;
+            background: transparent;
+            border: none;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: none;
+        }
+
+        .code-editor textarea:focus {
+            outline: none;
+        }
+
+        .builder-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .builder-btn {
+            background: #1f2937;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .builder-btn:hover {
+            background: #374151;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 30px;
+            z-index: 10000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(139, 92, 246, 0.3);
+            border-top-color: #8b5cf6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 18px;
+            color: #8b5cf6;
+            font-weight: 600;
+        }
+
+        .loading-progress {
+            width: 300px;
+            height: 4px;
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .version-F9G .page-title {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        /* Upgrade Banner */
+        .upgrade-banner {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .upgrade-banner.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .upgrade-banner h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .upgrade-banner p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .upgrade-btn {
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upgrade-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Saved Items Cards */
+        .saved-item-card {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #333;
+            position: relative;
+        }
+
+        .version-F9G .saved-item-card {
+            background: rgba(50, 50, 80, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .saved-item-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .saved-item-preview {
+            height: 150px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .saved-item-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .saved-item-info {
+            padding: 15px;
+        }
+
+        .saved-item-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .saved-item-meta {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .saved-item-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .saved-item-card:hover .saved-item-actions {
+            opacity: 1;
+        }
+
+        .saved-item-btn {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .saved-item-btn:hover {
+            background: var(--primary);
+        }
+
+        .saved-item-btn.delete:hover {
+            background: var(--danger);
+        }
+    
+/* ═══════════════════════════════════════════════
+   MOBİL & TABLET UYUMLULUK
+═══════════════════════════════════════════════ */
+
+/* Hamburger butonu (mobilde görünür) */
+.hamburger-btn {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 9999;
+    background: rgba(30,30,30,0.95);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    -webkit-tap-highlight-color: transparent;
+}
+.hamburger-btn.show { display: flex; }
+
+/* Sidebar overlay (mobilde sidebar açıkken arka karartma) */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 998;
+    backdrop-filter: blur(2px);
+}
+.sidebar-overlay.show { display: block; }
+
+/* TABLET (1024px altı) */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column !important;
+    }
+    .sidebar {
+        width: 100% !important;
+        flex-direction: row !important;
+        height: auto !important;
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        padding: 8px 12px !important;
+    }
+    .sidebar header {
+        display: none !important;
+    }
+    .nav-items {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 4px !important;
+        padding: 0 !important;
+        overflow-x: auto !important;
+        width: 100% !important;
+        scrollbar-width: none !important;
+    }
+    .nav-items::-webkit-scrollbar { display: none; }
+    .nav-item {
+        flex-shrink: 0 !important;
+        padding: 8px 14px !important;
+        border-radius: 20px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+    .nav-item .nav-icon { margin-right: 4px !important; }
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 16px !important;
+    }
+    .top-toolbar { display: none !important; }
+    .template-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+    }
+}
+
+/* MOBİL (768px altı) */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: row !important;
+        position: relative;
+    }
+    .sidebar {
+        position: fixed !important;
+        left: -280px !important;
+        top: 0 !important;
+        height: 100vh !important;
+        width: 260px !important;
+        flex-direction: column !important;
+        z-index: 999 !important;
+        border-bottom: none !important;
+        border-right: 1px solid rgba(255,255,255,0.1) !important;
+        transition: left 0.3s cubic-bezier(0.34,1.2,0.64,1) !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 0 !important;
+    }
+    .sidebar.mobile-open {
+        left: 0 !important;
+    }
+    .sidebar header {
+        display: block !important;
+        padding: 20px 16px 12px !important;
+    }
+    .nav-items {
+        flex-direction: column !important;
+        padding: 8px !important;
+        overflow: visible !important;
+    }
+    .nav-item {
+        border-radius: 10px !important;
+        padding: 12px 16px !important;
+        font-size: 14px !important;
+        white-space: normal !important;
+        min-height: 44px !important;
+    }
+    .hamburger-btn { display: flex !important; }
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 60px 12px 20px !important;
+    }
+    .page-title { font-size: 20px !important; margin-top: 0 !important; }
+    .page-subtitle { font-size: 13px !important; }
+    .template-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+    .version-card {
+        padding: 16px !important;
+    }
+    .download-btn {
+        padding: 10px 16px !important;
+        font-size: 13px !important;
+    }
+    /* Şablon kartları */
+    .template-card { border-radius: 14px !important; }
+    .template-card > div:first-child { height: 160px !important; }
+    /* Upgrade banner */
+    #upgradeBanner {
+        margin: 0 0 16px 0 !important;
+        border-radius: 12px !important;
+    }
+}
+
+/* KÜÇÜK TELEFON (480px altı) */
+@media (max-width: 480px) {
+    .main-content { padding: 56px 10px 20px !important; }
+    .page-title { font-size: 18px !important; }
+    .version-cards-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+    .hamburger-btn {
+        width: 38px;
+        height: 38px;
+        top: 10px;
+        left: 10px;
+        font-size: 16px;
+    }
+}
+
+        
+/* DÖNDÜRME UYARISI */
+#rotateWarning {
+    display:none;position:fixed;inset:0;z-index:999999;
+    background:linear-gradient(135deg,#0a0018,#1a0035,#0a0018);
+    flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:32px;
+}
+#rotateWarning.show {display:flex;}
+.rotate-icon{font-size:64px;margin-bottom:18px;animation:rotatePhone 2s ease-in-out infinite;}
+@keyframes rotatePhone{
+    0%{transform:rotate(0deg) scale(1);}
+    30%{transform:rotate(-90deg) scale(0.9);}
+    60%{transform:rotate(-90deg) scale(1.05);}
+    100%{transform:rotate(0deg) scale(1);}
+}
+.rotate-title{font-size:20px;font-weight:800;
+    background:linear-gradient(90deg,#00cfff,#a855f7,#ff0080);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:10px;}
+.rotate-sub{color:rgba(255,255,255,0.55);font-size:13px;line-height:1.6;max-width:260px;}
+.rotate-bar{width:80px;height:3px;background:linear-gradient(90deg,#00cfff,#a855f7);
+    border-radius:2px;margin:18px auto 0;animation:barPulse 1.5s ease infinite;}
+@keyframes barPulse{0%,100%{opacity:0.4;width:60px;}50%{opacity:1;width:100px;}}
+
+</style>
+</head>
+<body>
+
+<div id="rotateWarning">
+  <div class="rotate-icon">📱</div>
+  <div class="rotate-title">Telefonunuzu Çevirin</div>
+  <div class="rotate-sub">Daha iyi deneyim için lütfen telefonunuzu <strong style="-webkit-text-fill-color:white;color:white;">yatay konuma</strong> getirin.</div>
+  <div class="rotate-bar"></div>
+</div>
+
+<button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileSidebar()" title="Menüyü Aç/Kapat">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <!-- Üst Toolbar -->
+    <div class="top-toolbar">
+        <div class="toolbar-icon" onclick="toggleDownloadsPanel()" title="İndirmeler">
+            <span>⬇️</span>
+            <div class="download-badge" id="downloadBadge">1</div>
+        </div>
+        <div class="toolbar-icon" onclick="alert('Ayarlar yakında!')" title="Ayarlar">
+            <span>⚙️</span>
+        </div>
+        <div id="userBadge" style="display:flex;align-items:center;gap:8px;background:rgba(0,196,204,0.15);border:1px solid rgba(0,196,204,0.35);border-radius:20px;padding:6px 14px;cursor:default;">
+            <span style="font-size:16px">👤</span>
+            <span id="userNameDisplay" style="font-size:12px;font-weight:700;color:white;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            <button onclick="cikisYap()" title="Çıkış Yap" style="background:rgba(239,68,68,0.3);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;padding:4px 9px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+    </div>
+
+    <!-- İndirmeler Paneli -->
+    <div class="downloads-panel" id="downloadsPanel">
+        <h3>⬇️ İndirmeler</h3>
+        <div id="downloadsContent">
+            <div class="empty-downloads">
+                <div class="empty-downloads-icon">📭</div>
+                <div>Henüz indirme yok</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arka Plan Müziği -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="muzik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Geçiş Overlay -->
+    <div class="transition-overlay" id="transitionOverlay"></div>
+
+    <div class="app-container version-F9G" id="appContainer">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">WebBuilder<span class="pro-small">pro</span></div>
+                <div class="version-info" id="currentVersion">Sürüm: F9G (Premium) ✨</div>
+            </div>
+
+            <div class="nav-menu">
+                <div class="nav-item" data-section="templates">
+                    <span class="nav-icon">📋</span>
+                    <span>Şablonlar</span>
+                </div>
+                <div class="nav-item" data-section="builder" onclick="handleBuilderClick()">
+                    <span class="nav-icon">🛠️</span>
+                    <span>Website Yap</span>
+                </div>
+                <div class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Ayarlar</span>
+                </div>
+                <div class="nav-item" data-section="saved">
+                    <span class="nav-icon">💾</span>
+                    <span>Kaydedilenler</span>
+                </div>
+                <div class="nav-item" data-section="downloads">
+                    <span class="nav-icon">⬇️</span>
+                    <span>İndirmeler</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Şablonlar Bölümü -->
+            <div class="content-section active" id="templates">
+                <h1 class="page-title">🎨 Hazır Şablonlar</h1>
+                <p class="page-subtitle">Profesyonel tasarımlardan birini seç — tek tıkla editöre yükle</p>
+
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:10px;">
+
+                  <!-- ŞABLON 1: TEKNOLOJİ -->
+                  <div onclick="loadTemplate('tech')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(0,196,204,0.2);transition:all 0.3s;background:rgba(0,0,0,0.3);"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.borderColor='rgba(0,196,204,0.7)';this.style.boxShadow='0 20px 40px rgba(0,196,204,0.2)'"
+                    onmouseout="this.style.transform='';this.style.borderColor='rgba(0,196,204,0.2)';this.style.boxShadow=''">
+                    <!-- Önizleme -->
+                    <div style="height:240px;background:linear-gradient(135deg,#0f172a,#1e293b);position:relative;overflow:hidden;padding:18px;">
+                      <!-- Mini navbar -->
+                      <div style="background:rgba(0,196,204,0.1);border:1px solid rgba(0,196,204,0.2);border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                        <div style="color:#00C4CC;font-weight:800;font-size:11px;">⚡ TechCorp</div>
+                        <div style="display:flex;gap:8px;">
+                          <div style="width:24px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px"></div>
+                          <div style="width:24px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px"></div>
+                          <div style="width:24px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px"></div>
+                        </div>
+                      </div>
+                      <!-- Mini hero -->
+                      <div style="background:linear-gradient(135deg,rgba(0,196,204,0.15),rgba(125,42,232,0.15));border:1px solid rgba(0,196,204,0.2);border-radius:10px;padding:14px;margin-bottom:10px;text-align:center;">
+                        <div style="color:#00C4CC;font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:5px;">GELECEĞİN TEKNOLOJİSİ</div>
+                        <div style="color:white;font-size:13px;font-weight:900;margin-bottom:5px;">Dijital Dönüşümün</div>
+                        <div style="color:white;font-size:13px;font-weight:900;margin-bottom:8px;">Öncüsüyüz</div>
+                        <div style="display:inline-block;background:linear-gradient(135deg,#00C4CC,#7D2AE8);padding:4px 14px;border-radius:20px;font-size:9px;color:white;font-weight:700;">Başla →</div>
+                      </div>
+                      <!-- Mini feature cards -->
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+                        <div style="background:rgba(0,196,204,0.08);border:1px solid rgba(0,196,204,0.15);border-radius:7px;padding:7px;text-align:center;">
+                          <div style="font-size:12px;margin-bottom:3px;">⚡</div>
+                          <div style="font-size:8px;color:white;font-weight:700;">Hızlı</div>
+                        </div>
+                        <div style="background:rgba(0,196,204,0.08);border:1px solid rgba(0,196,204,0.15);border-radius:7px;padding:7px;text-align:center;">
+                          <div style="font-size:12px;margin-bottom:3px;">🔒</div>
+                          <div style="font-size:8px;color:white;font-weight:700;">Güvenli</div>
+                        </div>
+                        <div style="background:rgba(0,196,204,0.08);border:1px solid rgba(0,196,204,0.15);border-radius:7px;padding:7px;text-align:center;">
+                          <div style="font-size:12px;margin-bottom:3px;">🎯</div>
+                          <div style="font-size:8px;color:white;font-weight:700;">Akıllı</div>
+                        </div>
+                      </div>
+                      <!-- Badge -->
+                      <div style="position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#00C4CC,#7D2AE8);padding:3px 8px;border-radius:20px;font-size:8px;font-weight:800;color:white;">5 BÖLÜM</div>
+                    </div>
+                    <!-- Alt bilgi -->
+                    <div style="padding:18px 20px;">
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                        <span style="font-size:20px;">💻</span>
+                        <div>
+                          <div style="color:white;font-size:16px;font-weight:800;">Teknoloji Şirketi</div>
+                          <div style="color:rgba(0,196,204,0.7);font-size:11px;font-weight:600;">Startup & SaaS için ideal</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;">
+                        <span style="background:rgba(0,196,204,0.12);border:1px solid rgba(0,196,204,0.2);color:rgba(0,196,204,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Navbar</span>
+                        <span style="background:rgba(0,196,204,0.12);border:1px solid rgba(0,196,204,0.2);color:rgba(0,196,204,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Hero</span>
+                        <span style="background:rgba(0,196,204,0.12);border:1px solid rgba(0,196,204,0.2);color:rgba(0,196,204,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Özellikler</span>
+                        <span style="background:rgba(0,196,204,0.12);border:1px solid rgba(0,196,204,0.2);color:rgba(0,196,204,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Fiyatlar</span>
+                        <span style="background:rgba(0,196,204,0.12);border:1px solid rgba(0,196,204,0.2);color:rgba(0,196,204,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Footer</span>
+                      </div>
+                      <button style="width:100%;background:linear-gradient(135deg,#00C4CC,#7D2AE8);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        🚀 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 2: YEMEK -->
+                  <div onclick="loadTemplate('food')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(245,158,11,0.2);transition:all 0.3s;background:rgba(0,0,0,0.3);"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.borderColor='rgba(245,158,11,0.7)';this.style.boxShadow='0 20px 40px rgba(245,158,11,0.15)'"
+                    onmouseout="this.style.transform='';this.style.borderColor='rgba(245,158,11,0.2)';this.style.boxShadow=''">
+                    <div style="height:240px;background:linear-gradient(135deg,#1a0800,#2d1200);position:relative;overflow:hidden;padding:18px;">
+                      <!-- Mini navbar -->
+                      <div style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                        <div style="color:#f59e0b;font-weight:800;font-size:11px;">🍽️ Lezzet Evi</div>
+                        <div style="display:flex;gap:8px;">
+                          <div style="width:24px;height:5px;background:rgba(245,158,11,0.25);border-radius:3px"></div>
+                          <div style="width:24px;height:5px;background:rgba(245,158,11,0.25);border-radius:3px"></div>
+                          <div style="width:24px;height:5px;background:rgba(245,158,11,0.25);border-radius:3px"></div>
+                        </div>
+                      </div>
+                      <!-- Mini hero -->
+                      <div style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.15));border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:14px;margin-bottom:10px;text-align:center;">
+                        <div style="font-size:20px;margin-bottom:4px;">🍕</div>
+                        <div style="color:#f59e0b;font-size:13px;font-weight:900;margin-bottom:4px;">Damağınıza Şölen</div>
+                        <div style="color:rgba(255,255,255,0.7);font-size:8px;margin-bottom:8px;">Taze malzeme, eşsiz lezzet</div>
+                        <div style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#ef4444);padding:4px 14px;border-radius:20px;font-size:9px;color:white;font-weight:700;">Menüyü Gör →</div>
+                      </div>
+                      <!-- Mini galeri -->
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                        <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:7px;padding:8px;text-align:center;">
+                          <div style="font-size:14px;margin-bottom:2px;">🍝</div>
+                          <div style="font-size:7px;color:rgba(255,255,255,0.6);">Makarna</div>
+                        </div>
+                        <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:7px;padding:8px;text-align:center;">
+                          <div style="font-size:14px;margin-bottom:2px;">🥗</div>
+                          <div style="font-size:7px;color:rgba(255,255,255,0.6);">Salata</div>
+                        </div>
+                      </div>
+                      <div style="position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#f59e0b,#ef4444);padding:3px 8px;border-radius:20px;font-size:8px;font-weight:800;color:white;">5 BÖLÜM</div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                        <span style="font-size:20px;">🍽️</span>
+                        <div>
+                          <div style="color:white;font-size:16px;font-weight:800;">Restoran & Cafe</div>
+                          <div style="color:rgba(245,158,11,0.7);font-size:11px;font-weight:600;">Yiyecek & İçecek işletmeleri</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;">
+                        <span style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:rgba(245,158,11,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Navbar</span>
+                        <span style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:rgba(245,158,11,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Hero</span>
+                        <span style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:rgba(245,158,11,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Galeri</span>
+                        <span style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:rgba(245,158,11,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Referans</span>
+                        <span style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:rgba(245,158,11,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">İletişim</span>
+                      </div>
+                      <button style="width:100%;background:linear-gradient(135deg,#f59e0b,#ef4444);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        🍕 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 3: KİŞİSEL BLOG -->
+                  <div onclick="loadTemplate('blog')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(168,85,247,0.2);transition:all 0.3s;background:rgba(0,0,0,0.3);"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.borderColor='rgba(168,85,247,0.7)';this.style.boxShadow='0 20px 40px rgba(168,85,247,0.2)'"
+                    onmouseout="this.style.transform='';this.style.borderColor='rgba(168,85,247,0.2)';this.style.boxShadow=''">
+                    <div style="height:240px;background:linear-gradient(135deg,#0d0020,#1a003d);position:relative;overflow:hidden;padding:18px;">
+                      <!-- Mini navbar -->
+                      <div style="background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                        <div style="color:#a855f7;font-weight:800;font-size:11px;">✍️ Blog</div>
+                        <div style="display:flex;gap:8px;">
+                          <div style="width:24px;height:5px;background:rgba(168,85,247,0.2);border-radius:3px"></div>
+                          <div style="width:24px;height:5px;background:rgba(168,85,247,0.2);border-radius:3px"></div>
+                        </div>
+                      </div>
+                      <!-- Mini hero -->
+                      <div style="background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(236,72,153,0.1));border:1px solid rgba(168,85,247,0.2);border-radius:10px;padding:12px;margin-bottom:10px;">
+                        <div style="color:rgba(168,85,247,0.7);font-size:8px;font-weight:700;margin-bottom:3px;">KİŞİSEL BLOG</div>
+                        <div style="color:white;font-size:12px;font-weight:900;margin-bottom:3px;">Merhaba, Ben Ayşe 👋</div>
+                        <div style="color:rgba(255,255,255,0.5);font-size:8px;line-height:1.4;">Yazılım, tasarım ve hayat üzerine düşüncelerim...</div>
+                      </div>
+                      <!-- Mini istatistikler -->
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+                        <div style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.15);border-radius:7px;padding:6px;text-align:center;">
+                          <div style="color:#a855f7;font-size:11px;font-weight:900;">48</div>
+                          <div style="font-size:7px;color:rgba(255,255,255,0.5);">Yazı</div>
+                        </div>
+                        <div style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.15);border-radius:7px;padding:6px;text-align:center;">
+                          <div style="color:#a855f7;font-size:11px;font-weight:900;">12K</div>
+                          <div style="font-size:7px;color:rgba(255,255,255,0.5);">Okuyucu</div>
+                        </div>
+                        <div style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.15);border-radius:7px;padding:6px;text-align:center;">
+                          <div style="color:#a855f7;font-size:11px;font-weight:900;">5★</div>
+                          <div style="font-size:7px;color:rgba(255,255,255,0.5);">Puan</div>
+                        </div>
+                      </div>
+                      <div style="position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#a855f7,#ec4899);padding:3px 8px;border-radius:20px;font-size:8px;font-weight:800;color:white;">5 BÖLÜM</div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                        <span style="font-size:20px;">✍️</span>
+                        <div>
+                          <div style="color:white;font-size:16px;font-weight:800;">Kişisel Blog</div>
+                          <div style="color:rgba(168,85,247,0.7);font-size:11px;font-weight:600;">Yazar & içerik üreticileri için</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;">
+                        <span style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:rgba(168,85,247,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Navbar</span>
+                        <span style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:rgba(168,85,247,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Hero</span>
+                        <span style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:rgba(168,85,247,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">İstatistik</span>
+                        <span style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:rgba(168,85,247,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">Referans</span>
+                        <span style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:rgba(168,85,247,0.8);padding:3px 8px;border-radius:10px;font-size:9px;font-weight:700;">İletişim</span>
+                      </div>
+                      <button style="width:100%;background:linear-gradient(135deg,#a855f7,#ec4899);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        ✍️ Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 4: PORTFOLIO -->
+                  <div onclick="loadTemplate('portfolio')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(59,130,246,0.2);transition:all 0.3s;background:rgba(0,0,0,0.3);"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.borderColor='rgba(59,130,246,0.7)'"
+                    onmouseout="this.style.transform='';this.style.borderColor='rgba(59,130,246,0.2)'">
+                    <div style="height:240px;background:linear-gradient(135deg,#0a1929,#1e3a5f);padding:18px;">
+                      <div style="text-align:center;padding:20px">
+                        <div style="font-size:48px;margin-bottom:10px">🎨</div>
+                        <div style="color:#3b82f6;font-size:16px;font-weight:900;margin-bottom:8px">Portfolio</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:11px">Projelerini sergile</div>
+                      </div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="color:white;font-size:16px;font-weight:800;margin-bottom:8px">🎨 Portfolio</div>
+                      <button style="width:100%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        🎨 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 5: E-TİCARET -->
+                  <div onclick="loadTemplate('ecommerce')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(34,197,94,0.2);transition:all 0.3s;background:rgba(0,0,0,0.3);"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.borderColor='rgba(34,197,94,0.7)'"
+                    onmouseout="this.style.transform='';this.style.borderColor='rgba(34,197,94,0.2)'">
+                    <div style="height:240px;background:linear-gradient(135deg,#052e16,#14532d);padding:18px;">
+                      <div style="text-align:center;padding:20px">
+                        <div style="font-size:48px;margin-bottom:10px">🛒</div>
+                        <div style="color:#22c55e;font-size:16px;font-weight:900;margin-bottom:8px">E-Ticaret</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:11px">Online mağaza</div>
+                      </div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="color:white;font-size:16px;font-weight:800;margin-bottom:8px">🛒 E-Ticaret</div>
+                      <button style="width:100%;background:linear-gradient(135deg,#22c55e,#15803d);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        🛒 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 6: LANDING PAGE -->
+                  <div onclick="loadTemplate('landing')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(236,72,153,0.2);transition:all 0.3s;background:rgba(0,0,0,0.3);"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.borderColor='rgba(236,72,153,0.7)'"
+                    onmouseout="this.style.transform='';this.style.borderColor='rgba(236,72,153,0.2)'">
+                    <div style="height:240px;background:linear-gradient(135deg,#2e1065,#4c1d95);padding:18px;">
+                      <div style="text-align:center;padding:20px">
+                        <div style="font-size:48px;margin-bottom:10px">🚀</div>
+                        <div style="color:#ec4899;font-size:16px;font-weight:900;margin-bottom:8px">Landing Page</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:11px">Uygulama tanıtımı</div>
+                      </div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="color:white;font-size:16px;font-weight:800;margin-bottom:8px">🚀 Landing</div>
+                      <button style="width:100%;background:linear-gradient(135deg,#ec4899,#be185d);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        🚀 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 7: CRYPTO / WEB3 (Ultra Mega) -->
+                  <div id="tmpl-crypto" onclick="loadTemplate('crypto')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(255,140,0,0.5);transition:all 0.3s;background:rgba(0,0,0,0.3);position:relative;"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 40px rgba(255,140,0,0.2)'"
+                    onmouseout="this.style.transform='';this.style.boxShadow=''">
+                    <div style="position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,#ff8c00,#ff0080,#a855f7);padding:3px 10px;border-radius:20px;font-size:8px;font-weight:900;color:white;">👑 ULTRA MEGA</div>
+                    <div style="height:240px;background:linear-gradient(135deg,#0a0500,#1a0a00);padding:18px;display:flex;align-items:center;justify-content:center;">
+                      <div style="text-align:center;">
+                        <div style="font-size:48px;margin-bottom:10px">🪙</div>
+                        <div style="font-size:16px;font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,#ff8c00,#ff0080);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Crypto / Web3</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:11px">NFT & Blockchain</div>
+                      </div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="color:white;font-size:16px;font-weight:800;margin-bottom:8px;">🪙 Crypto & Web3</div>
+                      <div style="font-size:11px;color:rgba(255,140,0,0.7);margin-bottom:12px;">NFT, token satışı, DAO sitesi</div>
+                      <button style="width:100%;background:linear-gradient(135deg,#ff8c00,#ff0080,#a855f7);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        🪙 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 8: SAAS DASHBOARD (Ultra Mega) -->
+                  <div id="tmpl-dashboard" onclick="loadTemplate('dashboard')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(255,140,0,0.5);transition:all 0.3s;background:rgba(0,0,0,0.3);position:relative;"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 40px rgba(168,85,247,0.2)'"
+                    onmouseout="this.style.transform='';this.style.boxShadow=''">
+                    <div style="position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,#ff8c00,#ff0080,#a855f7);padding:3px 10px;border-radius:20px;font-size:8px;font-weight:900;color:white;">👑 ULTRA MEGA</div>
+                    <div style="height:240px;background:linear-gradient(135deg,#05001a,#0f0030);padding:18px;display:flex;align-items:center;justify-content:center;">
+                      <div style="text-align:center;">
+                        <div style="font-size:48px;margin-bottom:10px">📊</div>
+                        <div style="font-size:16px;font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,#a855f7,#00cfff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">SaaS Dashboard</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:11px">Admin panel şablonu</div>
+                      </div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="color:white;font-size:16px;font-weight:800;margin-bottom:8px;">📊 SaaS Dashboard</div>
+                      <div style="font-size:11px;color:rgba(168,85,247,0.7);margin-bottom:12px;">Grafik, tablo, sidebar dahil</div>
+                      <button style="width:100%;background:linear-gradient(135deg,#a855f7,#00cfff);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        📊 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 9: MOBİL APP TANITIM (Ultra Mega) -->
+                  <div id="tmpl-mobileapp" onclick="loadTemplate('mobileapp')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(255,140,0,0.5);transition:all 0.3s;background:rgba(0,0,0,0.3);position:relative;"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 40px rgba(0,255,136,0.15)'"
+                    onmouseout="this.style.transform='';this.style.boxShadow=''">
+                    <div style="position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,#ff8c00,#ff0080,#a855f7);padding:3px 10px;border-radius:20px;font-size:8px;font-weight:900;color:white;">👑 ULTRA MEGA</div>
+                    <div style="height:240px;background:linear-gradient(135deg,#001a0a,#002d14);padding:18px;display:flex;align-items:center;justify-content:center;">
+                      <div style="text-align:center;">
+                        <div style="font-size:48px;margin-bottom:10px">📱</div>
+                        <div style="font-size:16px;font-weight:900;margin-bottom:8px;color:#00ff88;">Mobil App</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:11px">App Store tanıtım sayfası</div>
+                      </div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="color:white;font-size:16px;font-weight:800;margin-bottom:8px;">📱 Mobil App Tanıtım</div>
+                      <div style="font-size:11px;color:rgba(0,255,136,0.7);margin-bottom:12px;">Store butonu, ekran görüntüleri, özellikler</div>
+                      <button style="width:100%;background:linear-gradient(135deg,#00ff88,#00b4d8);border:none;color:#030303;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        📱 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ŞABLON 10: AJANS (Ultra Mega) -->
+                  <div id="tmpl-agency" onclick="loadTemplate('agency')" style="cursor:pointer;border-radius:18px;overflow:hidden;border:2px solid rgba(255,140,0,0.5);transition:all 0.3s;background:rgba(0,0,0,0.3);position:relative;"
+                    onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 40px rgba(255,0,128,0.2)'"
+                    onmouseout="this.style.transform='';this.style.boxShadow=''">
+                    <div style="position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,#ff8c00,#ff0080,#a855f7);padding:3px 10px;border-radius:20px;font-size:8px;font-weight:900;color:white;">👑 ULTRA MEGA</div>
+                    <div style="height:240px;background:linear-gradient(135deg,#1a001a,#300030);padding:18px;display:flex;align-items:center;justify-content:center;">
+                      <div style="text-align:center;">
+                        <div style="font-size:48px;margin-bottom:10px">🎯</div>
+                        <div style="font-size:16px;font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,#ff0080,#ff8c00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Dijital Ajans</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:11px">Full servis ajans sayfası</div>
+                      </div>
+                    </div>
+                    <div style="padding:18px 20px;">
+                      <div style="color:white;font-size:16px;font-weight:800;margin-bottom:8px;">🎯 Dijital Ajans</div>
+                      <div style="font-size:11px;color:rgba(255,0,128,0.7);margin-bottom:12px;">Hizmetler, portföy, ekip, referans</div>
+                      <button style="width:100%;background:linear-gradient(135deg,#ff0080,#ff8c00);border:none;color:white;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                        🎯 Editörde Aç
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Şablon Yükleme Modal -->
+                <div id="templateLoadModal" style="display:none;position:fixed;inset:0;background:rgba(0,10,20,0.9);z-index:99999;align-items:center;justify-content:center;">
+                  <div style="background:linear-gradient(160deg,rgba(0,30,40,0.99),rgba(20,0,50,0.99));border:1px solid rgba(0,196,204,0.4);border-radius:20px;padding:40px;text-align:center;max-width:400px;">
+                    <div style="font-size:56px;margin-bottom:16px;" id="tlIcon">🚀</div>
+                    <div style="font-size:20px;font-weight:900;color:white;margin-bottom:8px;" id="tlName">Şablon Yükleniyor</div>
+                    <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:24px;" id="tlDesc">Hazır bileşenler editöre aktarılıyor...</div>
+                    <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;">
+                      <div id="tlBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00C4CC,#7D2AE8);border-radius:3px;transition:width 0.4s ease;"></div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+
+            <!-- Kaydedilenler Bölümü -->
+            <div class="content-section" id="saved">
+                <h1 class="page-title">💾 Kaydedilenler</h1>
+                <p class="page-subtitle">Kaydettiğin projeler burada görünür — açabilir, düzenleyebilir, silebilirsin</p>
+
+                <div style="margin-bottom:50px;">
+                    <h2 style="font-size:22px;margin-bottom:20px;color:white;font-weight:700;">📁 Website Projelerim</h2>
+                    <div id="savedProjects" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;"></div>
+                </div>
+
+
+                <div style="margin-bottom:50px;">
+                    <h2 style="font-size:22px;margin-bottom:20px;color:white;font-weight:700;">🧩 Kayıtlı Bileşenler</h2>
+                    <div id="savedComponents" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;"></div>
+                </div>
+            </div>
+
+            <!-- Ayarlar Bölümü -->
+            <div class="content-section" id="settings">
+                <h1 class="page-title">⚙️ Ayarlar</h1>
+                <p class="page-subtitle">Hesap ve uygulama ayarlarını yönet</p>
+                
+                <div style="max-width:900px;margin:0 auto">
+                    
+                    <!-- PROFİL AYARLARI -->
+                    <div style="background:rgba(0,0,0,0.3);border:2px solid rgba(139,92,246,0.3);border-radius:16px;padding:30px;margin-bottom:20px">
+                        <h3 style="font-size:20px;font-weight:800;color:#8b5cf6;margin-bottom:25px;display:flex;align-items:center;gap:10px">
+                            👤 Profil Ayarları
+                        </h3>
+                        
+                        <!-- İsim -->
+                        <div style="margin-bottom:20px">
+                            <label style="display:block;color:rgba(255,255,255,0.7);font-size:13px;font-weight:600;margin-bottom:8px">İsim</label>
+                            <input type="text" id="userName" placeholder="Adınızı girin" style="width:100%;padding:12px 16px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:white;font-size:14px">
+                        </div>
+                        
+                        <!-- Profil Emojisi -->
+                        <div style="margin-bottom:20px">
+                            <label style="display:block;color:rgba(255,255,255,0.7);font-size:13px;font-weight:600;margin-bottom:8px">Profil Emojisi</label>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap">
+                                <button onclick="setEmoji('👨')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">👨</button>
+                                <button onclick="setEmoji('👩')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">👩</button>
+                                <button onclick="setEmoji('🧑')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">🧑</button>
+                                <button onclick="setEmoji('😎')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">😎</button>
+                                <button onclick="setEmoji('🎨')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">🎨</button>
+                                <button onclick="setEmoji('💻')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">💻</button>
+                                <button onclick="setEmoji('🚀')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">🚀</button>
+                                <button onclick="setEmoji('⚡')" style="font-size:32px;padding:10px;background:rgba(255,255,255,0.1);border:2px solid transparent;border-radius:10px;cursor:pointer">⚡</button>
+                            </div>
+                        </div>
+                        
+                        <!-- TAG SİSTEMİ -->
+                        <div style="margin-bottom:20px;padding:20px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.3);border-radius:12px">
+                            <label style="display:block;color:#a78bfa;font-size:15px;font-weight:700;margin-bottom:15px">🏷️ TAG Oluştur</label>
+                            
+                            <input type="text" id="tagText" placeholder="TAG metni (örn: HACKER)" style="width:100%;padding:12px 16px;background:rgba(0,0,0,0.4);border:1px solid rgba(139,92,246,0.3);border-radius:10px;color:white;font-size:14px;margin-bottom:12px">
+                            
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                                <div>
+                                    <label style="display:block;color:rgba(255,255,255,0.6);font-size:12px;margin-bottom:5px">Renk 1</label>
+                                    <input type="color" id="tagColor1" value="#fbbf24" style="width:100%;height:45px;border:2px solid rgba(139,92,246,0.3);border-radius:8px;cursor:pointer">
+                                </div>
+                                <div>
+                                    <label style="display:block;color:rgba(255,255,255,0.6);font-size:12px;margin-bottom:5px">Renk 2</label>
+                                    <input type="color" id="tagColor2" value="#3b82f6" style="width:100%;height:45px;border:2px solid rgba(139,92,246,0.3);border-radius:8px;cursor:pointer">
+                                </div>
+                            </div>
+                            
+                            <button onclick="createRGBTag()" style="width:100%;padding:12px;background:linear-gradient(135deg,#8b5cf6,#ec4899);border:none;border-radius:10px;color:white;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:15px">
+                                ✨ RGB TAG Oluştur
+                            </button>
+                            
+                            <div id="tagPreview" style="text-align:center;padding:20px;background:rgba(0,0,0,0.3);border-radius:10px"></div>
+                        </div>
+                        
+                        <!-- Şifre Değiştir -->
+                        <div style="margin-bottom:20px">
+                            <label style="display:block;color:rgba(255,255,255,0.7);font-size:13px;font-weight:600;margin-bottom:8px">Yeni Şifre</label>
+                            <input type="password" id="newPassword" placeholder="Yeni şifrenizi girin" style="width:100%;padding:12px 16px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:white;font-size:14px">
+                        </div>
+                        
+                        <button onclick="saveProfile()" style="width:100%;padding:14px;background:linear-gradient(135deg,#8b5cf6,#7c3aed);border:none;border-radius:12px;color:white;font-weight:800;font-size:15px;cursor:pointer">
+                            💾 Profili Kaydet
+                        </button>
+                    </div>
+                    
+                    <!-- DİL AYARLARI -->
+                    <div style="background:rgba(0,0,0,0.3);border:2px solid rgba(0,196,204,0.3);border-radius:16px;padding:30px;margin-bottom:20px">
+                        <h3 style="font-size:20px;font-weight:800;color:#00c4cc;margin-bottom:20px">🌍 Dil Ayarları</h3>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+                            <button onclick="setLanguage('tr')" style="padding:15px;background:rgba(0,196,204,0.2);border:2px solid rgba(0,196,204,0.4);border-radius:12px;color:white;font-weight:700;cursor:pointer;font-size:14px">
+                                🇹🇷 Türkçe
+                            </button>
+                            <button onclick="setLanguage('en')" style="padding:15px;background:rgba(0,196,204,0.2);border:2px solid rgba(0,196,204,0.4);border-radius:12px;color:white;font-weight:700;cursor:pointer;font-size:14px">
+                                🇬🇧 English
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- TEMA AYARLARI -->
+                    <div style="background:rgba(0,0,0,0.3);border:2px solid rgba(245,158,11,0.3);border-radius:16px;padding:30px">
+                        <h3 style="font-size:20px;font-weight:800;color:#f59e0b;margin-bottom:20px">🎨 Tema</h3>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px;background:rgba(0,0,0,0.2);border-radius:10px">
+                            <span style="font-size:14px;color:white;font-weight:600">Karanlık Mod</span>
+                            <label style="position:relative;display:inline-block;width:60px;height:30px">
+                                <input type="checkbox" id="darkMode" style="opacity:0;width:0;height:0">
+                                <span style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#555;border-radius:30px;transition:.4s"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+<script>
+// AYARLAR FUNCTIONS
+function setEmoji(emoji) {
+    localStorage.setItem('userEmoji', emoji);
+    document.querySelectorAll('#settings button').forEach(b => b.style.borderColor = 'transparent');
+    event.target.style.borderColor = '#8b5cf6';
+    alert('✅ Emoji ayarlandı: ' + emoji);
+}
+
+function createRGBTag() {
+    const text = document.getElementById('tagText').value || 'PRO';
+    const color1 = document.getElementById('tagColor1').value;
+    const color2 = document.getElementById('tagColor2').value;
+    
+    const preview = document.getElementById('tagPreview');
+    preview.innerHTML = `
+        <style>
+        @keyframes rgbTag {
+            0%, 100% { background: ${color1}; }
+            50% { background: ${color2}; }
+        }
+        .rgb-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 16px;
+            color: white;
+            animation: rgbTag 2s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        </style>
+        <span class="rgb-tag">${text}</span>
+    `;
+    
+    localStorage.setItem('userTag', JSON.stringify({ text, color1, color2 }));
+    alert('✅ RGB TAG oluşturuldu!');
+}
+
+function saveProfile() {
+    const name = document.getElementById('userName').value;
+    const passwordInput = document.getElementById('newPassword');
+    const password = passwordInput ? passwordInput.value : '';
+    
+    if (name) localStorage.setItem('userName', name);
+    // Guvenlik: sifreyi localStorage'a asla yazma.
+    if (passwordInput) passwordInput.value = '';
+    
+    alert('✅ Profil kaydedildi!');
+}
+
+function setLanguage(lang) {
+    localStorage.setItem('language', lang);
+    alert('✅ Dil değiştirildi: ' + (lang === 'tr' ? 'Türkçe' : 'English'));
+}
+</script>
+
+            <!-- Basit Builder Bölümü -->
+            <div class="content-section" id="builder">
+<!-- 6FF kaldırıldı -->
+                <!-- F9G Sürümü için Proje Yönlendirme -->
+                <div id="builderF9G" style="display: block;">
+                    <div style="text-align: center; padding: 100px 40px;">
+                        <h1 class="page-title" style="font-size: 48px; margin-bottom: 20px;">🎨 Gelişmiş Builder</h1>
+                        <p class="page-subtitle" style="font-size: 18px; margin-bottom: 40px;">
+                            F9G sürümüyle artık profesyonel drag & drop builder kullanabilirsiniz!
+                        </p>
+                        <button class="download-btn" onclick="window.location.href='proje.html'" style="max-width: 300px; margin: 0 auto; display: block; padding: 20px 40px; font-size: 18px;">
+                            🚀 Builder'ı Aç
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İndirmeler Bölümü -->
+            <div class="content-section" id="downloads">
+                <h1 class="page-title">⬇️ Sürümler</h1>
+                <p class="page-subtitle">WebBuilder Pro sürümlerini indirin</p>
+
+                <div class="version-grid">
+                    <div class="version-card">
+                        <div class="version-badge current">MEVCUT</div>
+                        <div class="version-title">6FF</div>
+                        <div class="version-description">
+                            Temel özellikler ile website oluşturun. Ücretsiz sürüm.
+                        </div>
+                        <button class="download-btn" disabled>Kurulu</button>
+                    </div>
+
+                    <div class="version-card">
+                        <div class="version-badge premium">PREMİUM</div>
+                        <div class="version-title">F9G</div>
+                        <div class="version-description">
+                            Profesyonel şablonlar, gelişmiş builder, RGB arayüz. Tüm özellikler açık!
+                        </div>
+                        <button class="download-btn" onclick="downloadF9G()">ÜCRETSİZ İNDİR</button>
+                    </div>
+
+                    <div class="version-card" id="ultraMegaCard" style="border:2px solid rgba(255,140,0,0.5);background:linear-gradient(135deg,rgba(255,140,0,0.07),rgba(255,0,128,0.07),rgba(168,85,247,0.07));">
+                        <div class="version-badge" style="background:linear-gradient(135deg,#ff8c00,#ff0080,#a855f7);color:white;">👑 YENİ</div>
+                        <div class="version-title" id="ultraMegaTitle" style="background:linear-gradient(90deg,#ff8c00,#ff0080,#a855f7,#ff8c00);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rgbTextAnim 2s linear infinite;">Ultra Mega</div>
+                        <div class="version-description">
+                            🤖 AI Robot Asistan<br>
+                            🎙️ Sesli komut desteği<br>
+                            ⌨️ Tab ile hızlı kurulum<br>
+                            🔍 Otomatik SEO<br>
+                            🎨 10 Ultra şablon<br>
+                            🧩 60 Pro bileşen
+                        </div>
+                        <button class="download-btn" id="ultraMegaBtn" onclick="kurUltraMega()" style="background:linear-gradient(135deg,#ff8c00,#ff0080,#a855f7);border:none;">ÜCRETSİZ KUR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">F9G Sürümü İndiriliyor...</div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <!-- Ses Efekti -->
+    <audio id="transitionSound" preload="auto">
+        <source src="data:audio/mpeg;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAADhADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAQKAAAAAAAAA4SxEyMNAAAAAAD/+xDEAAPAAAGkAAAAIAAANIAAAARMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQxDsDwAABpAAAACAAADSAAAAETEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV" type="audio/mpeg">
+    </audio>
+    
+    <!-- Gerçek geçiş sesi için (eğer dosya varsa) -->
+    <audio id="transitionSound2" preload="auto">
+        <source src="gecis1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ======= GİRİŞ KONTROLÜ =======
+        let API_BASE = '';
+        const savedServer = localStorage.getItem('wb_server_url');
+        if (savedServer) {
+            API_BASE = savedServer.replace(/\/$/, '');
+        } else {
+            const host = window.location.hostname;
+            const isAiStudioSandbox = host.includes('run.app') || host.includes('googleusercontent.com') || host.includes('aistudio');
+            if (isAiStudioSandbox) {
+                API_BASE = '';
+            } else {
+                API_BASE = 'http://127.0.0.1:8080';
+            }
+        }
+
+        let _user = null;
+        const _token = localStorage.getItem('wb_token');
+        if (!_token) {
+            location.href = 'login.html';
+        }
+
+        async function authRequest(path, method = 'GET', data = null) {
+            const opts = {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + (localStorage.getItem('wb_token') || '')
+                }
+            };
+            if (data) opts.body = JSON.stringify(data);
+            const res = await fetch(API_BASE + path, opts);
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(body.message || 'Oturum hatası');
+            return body;
+        }
+
+        (async () => {
+            try {
+                const me = await authRequest('/api/me');
+                _user = me.user;
+                localStorage.setItem('wb_loggedIn', JSON.stringify(_user));
+                document.getElementById('userNameDisplay').textContent = _user.ad;
+            } catch (e) {
+                localStorage.removeItem('wb_token');
+                localStorage.removeItem('wb_loggedIn');
+                location.href = 'login.html';
+            }
+        })();
+
+        let currentVersion = 'F9G';
+        let hasF9G = true;
+        let downloads = [];
+        function cikisYap() {
+            if (!confirm('Çıkış yapmak istediğinden emin misin, ' + (_user ? _user.ad : '') + '?')) return;
+            authRequest('/api/logout', 'POST').catch(() => null).finally(() => {
+                localStorage.removeItem('wb_token');
+                localStorage.removeItem('wb_loggedIn');
+                location.href = 'login.html';
+            });
+        }
+
+        let activeDownload = null;
+
+        // Website Yap butonuna tıklama
+        function handleBuilderClick() {
+            if (hasF9G) {
+                // F9G varsa direkt proje.html'e git
+                window.location.href = 'proje.html';
+                return false;
+            }
+            // 6FF'de normal davranış
+            return true;
+        }
+
+        // Parçacık Efekti Oluştur
+        function createParticles() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#fbbf24'];
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                
+                const startX = window.innerWidth / 2;
+                const startY = window.innerHeight / 2;
+                particle.style.left = startX + 'px';
+                particle.style.top = startY + 'px';
+                
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const distance = 300 + Math.random() * 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 2000);
+            }
+        }
+
+        // İndirmeler Paneli Toggle
+        function toggleDownloadsPanel() {
+            const panel = document.getElementById('downloadsPanel');
+            panel.classList.toggle('active');
+        }
+
+        // İndirmeler Panelini Güncelle
+        function updateDownloadsPanel() {
+            const content = document.getElementById('downloadsContent');
+            
+            if (downloads.length === 0) {
+                content.innerHTML = `
+                    <div class="empty-downloads">
+                        <div class="empty-downloads-icon">📭</div>
+                        <div>Henüz indirme yok</div>
+                    </div>
+                `;
+                document.getElementById('downloadBadge').classList.remove('active');
+            } else {
+                content.innerHTML = downloads.map(download => `
+                    <div class="download-item">
+                        <div class="download-item-header">
+                            <div class="download-item-name">${download.name}</div>
+                            <div class="download-item-status ${download.status === 'downloading' ? 'downloading' : ''}">${download.statusText}</div>
+                        </div>
+                        <div class="download-item-info">${download.size} • ${download.time}</div>
+                        ${download.status === 'downloading' ? `
+                            <div class="download-item-progress">
+                                <div class="download-item-progress-bar" style="width: ${download.progress}%"></div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+                
+                document.getElementById('downloadBadge').classList.add('active');
+                document.getElementById('downloadBadge').textContent = downloads.length;
+            }
+        }
+
+        // Dışarı tıklayınca paneli kapat
+        document.addEventListener('click', (e) => {
+            const panel = document.getElementById('downloadsPanel');
+            const toolbar = document.querySelector('.top-toolbar');
+            
+            if (!panel.contains(e.target) && !toolbar.contains(e.target)) {
+                panel.classList.remove('active');
+            }
+        });
+
+        // Kaydedilenler - Render
+        function renderSavedItems() {
+            // Projeler
+            const projects = JSON.parse(localStorage.getItem('saved_projects') || '[]');
+            const projectsDiv = document.getElementById('savedProjects');
+
+            if (projects.length > 0) {
+                projectsDiv.innerHTML = projects.map((proj, idx) => {
+                    const tarih = new Date(proj.ts).toLocaleDateString('tr-TR', {day:'2-digit',month:'long',year:'numeric'});
+                    const saat  = new Date(proj.ts).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+                    return `
+                    <div style="background:linear-gradient(135deg,rgba(0,196,204,0.15),rgba(125,42,232,0.15));border:1px solid rgba(0,196,204,0.35);border-radius:14px;overflow:hidden;transition:all 0.2s;cursor:pointer;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(0,196,204,0.7)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(0,196,204,0.35)'">
+                        <div onclick="openSavedProject(${idx})" style="background:linear-gradient(135deg,#00C4CC,#3b82f6,#7D2AE8);height:110px;display:flex;align-items:center;justify-content:center;font-size:46px;">📁</div>
+                        <div style="padding:14px;">
+                            <div style="font-size:15px;font-weight:800;color:white;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${proj.name}</div>
+                            <div style="font-size:11px;color:rgba(0,196,204,0.8);margin-bottom:12px;">${tarih} · ${saat}</div>
+                            <div style="display:flex;gap:7px;">
+                                <button onclick="openSavedProject(${idx})" style="flex:1;background:linear-gradient(135deg,#00C4CC,#7D2AE8);border:none;color:white;padding:8px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">🚀 Aç</button>
+                                <button onclick="deleteSavedProject(${idx})" style="background:rgba(239,68,68,0.25);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;padding:8px 10px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">🗑️</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            } else {
+                projectsDiv.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:70px 20px;background:rgba(0,196,204,0.05);border:2px dashed rgba(0,196,204,0.2);border-radius:14px;">
+                        <div style="font-size:56px;margin-bottom:16px;">📂</div>
+                        <div style="font-size:18px;font-weight:700;color:white;margin-bottom:8px;">Henüz kaydedilmiş proje yok</div>
+                        <div style="font-size:13px;color:rgba(255,255,255,0.5);">proje.html'de <b style="color:#00C4CC">📁 Proje Kaydet</b> butonuna bas</div>
+                    </div>`;
+            }
+
+            // Bileşenler
+            const components = JSON.parse(localStorage.getItem('custom_components') || '[]');
+            const componentsDiv = document.getElementById('savedComponents');
+
+            if (components.length > 0) {
+                componentsDiv.innerHTML = components.map((comp, idx) => `
+                    <div style="background:linear-gradient(135deg,rgba(125,42,232,0.15),rgba(0,196,204,0.15));border:1px solid rgba(125,42,232,0.35);border-radius:14px;overflow:hidden;transition:all 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+                        <div style="background:linear-gradient(135deg,#7D2AE8,#f093fb);height:80px;display:flex;align-items:center;justify-content:center;font-size:36px;">💎</div>
+                        <div style="padding:12px;">
+                            <div style="font-size:13px;font-weight:700;color:white;margin-bottom:10px;">${comp.name}</div>
+                            <button onclick="deleteCustomComponent(${idx})" style="width:100%;background:rgba(239,68,68,0.25);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;padding:7px;border-radius:7px;font-weight:700;font-size:11px;cursor:pointer;">🗑️ Sil</button>
+                        </div>
+                    </div>`).join('');
+            } else {
+                componentsDiv.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:50px 20px;background:rgba(125,42,232,0.05);border:2px dashed rgba(125,42,232,0.2);border-radius:14px;">
+                        <div style="font-size:48px;margin-bottom:14px;">🧩</div>
+                        <div style="font-size:16px;font-weight:700;color:white;margin-bottom:6px;">Özel bileşen yok</div>
+                        <div style="font-size:12px;color:rgba(255,255,255,0.5);">proje.html'de <b style="color:#7D2AE8">➕</b> ile oluştur</div>
+                    </div>`;
+            }
+        }
+
+        // ===== ŞABLON YÜKLEYİCİ =====
+        const TEMPLATES = {
+          tech: {
+            icon:'💻', name:'Teknoloji Şablonu',
+            components:[
+              {type:'navbar', content:{baslik:'⚡ TechCorp', altbaslik:'Ana · Özellikler · Fiyatlar · İletişim'}},
+              {type:'hero', content:{baslik:'Geleceğin Teknolojisi', altbaslik:'Dijital dönüşüm başlıyor', buton:'Başla'}},
+              {type:'features', content:{baslik:'Özellikler'}},
+              {type:'stats', content:{baslik:'Rakamlar'}},
+              {type:'pricing', content:{baslik:'Fiyatlar'}},
+              {type:'testimonial', content:{baslik:'Referanslar'}},
+              {type:'cta', content:{baslik:'Hemen Başla', buton:'Ücretsiz Dene'}},
+              {type:'footer', content:{baslik:'TechCorp'}}
+            ]
+          },
+          food: {
+            icon:'🍽️', name:'Restoran Şablonu',
+            components:[
+              {type:'navbar', content:{baslik:'🍽️ Lezzet Evi', altbaslik:'Ana · Menü · Hakkımızda'}},
+              {type:'hero', content:{baslik:'Damağınıza Şölen', altbaslik:'Taze malzemeler', buton:'Menü'}},
+              {type:'features', content:{baslik:'Özelliklerimiz'}},
+              {type:'gallery', content:{baslik:'Galeri'}},
+              {type:'testimonial', content:{baslik:'Yorumlar'}},
+              {type:'contact', content:{baslik:'İletişim'}},
+              {type:'footer', content:{baslik:'Lezzet Evi'}}
+            ]
+          },
+          blog: {
+            icon:'✍️', name:'Blog Şablonu',
+            components:[
+              {type:'navbar', content:{baslik:'✍️ Blog', altbaslik:'Ana · Yazılar · Hakkımda'}},
+              {type:'hero', content:{baslik:'Merhaba 👋', altbaslik:'Düşüncelerim', buton:'Oku'}},
+              {type:'stats', content:{baslik:'İstatistikler'}},
+              {type:'features', content:{baslik:'Kategoriler'}},
+              {type:'testimonial', content:{baslik:'Yorumlar'}},
+              {type:'contact', content:{baslik:'İletişim'}},
+              {type:'footer', content:{baslik:'Blog'}}
+            ]
+          },
+          portfolio: {
+            icon:'🎨', name:'Portfolio Şablonu',
+            components:[
+              {type:'navbar', content:{baslik:'🎨 Portfolio'}},
+              {type:'hero', content:{baslik:'Tasarımcı & Geliştirici'}},
+              {type:'gallery', content:{baslik:'Projelerim'}},
+              {type:'features', content:{baslik:'Yetenekler'}},
+              {type:'testimonial', content:{baslik:'Müşteriler'}},
+              {type:'contact', content:{baslik:'İletişim'}},
+              {type:'footer', content:{baslik:'Portfolio'}}
+            ]
+          },
+          ecommerce: {
+            icon:'🛒', name:'E-Ticaret Şablonu',
+            components:[
+              {type:'navbar', content:{baslik:'🛒 Mağaza'}},
+              {type:'hero', content:{baslik:'Online Alışveriş'}},
+              {type:'features', content:{baslik:'Kategoriler'}},
+              {type:'pricing', content:{baslik:'Ürünler'}},
+              {type:'testimonial', content:{baslik:'Yorumlar'}},
+              {type:'footer', content:{baslik:'Mağaza'}}
+            ]
+          },
+          landing: {
+            icon:'🚀', name:'Landing Page',
+            components:[
+              {type:'navbar', content:{baslik:'🚀 App'}},
+              {type:'hero', content:{baslik:'Uygulamayı İndir'}},
+              {type:'features', content:{baslik:'Özellikler'}},
+              {type:'stats', content:{baslik:'İstatistikler'}},
+              {type:'cta', content:{baslik:'Hemen İndir'}},
+              {type:'footer', content:{baslik:'App'}}
+            ]
+          }
+        };
+
+        async function loadTemplate(key) {
+          const tpl = TEMPLATES[key];
+          if(!tpl) return;
+
+          const modal = document.getElementById('templateLoadModal');
+          const bar   = document.getElementById('tlBar');
+          document.getElementById('tlIcon').textContent = tpl.icon;
+          document.getElementById('tlName').textContent = tpl.name + ' Yükleniyor...';
+          document.getElementById('tlDesc').textContent = tpl.components.length + ' bileşen hazırlanıyor...';
+          modal.style.display = 'flex';
+          bar.style.width = '0%';
+
+          // İlerleme çubuğu
+          for(let i=0;i<=100;i+=5){
+            await new Promise(r=>setTimeout(r,40));
+            bar.style.width = i+'%';
+          }
+
+          // Şablonu localStorage'a yükle - proje.html bunu okuyacak
+          localStorage.setItem('template_to_load', JSON.stringify(tpl));
+          localStorage.setItem('webbuilder_project', JSON.stringify({
+            html: '', ts: Date.now(), template: key, templateData: tpl
+          }));
+
+          document.getElementById('tlName').textContent = '✅ Hazır!';
+          document.getElementById('tlDesc').textContent = 'Editöre yönlendiriliyorsunuz...';
+
+          await new Promise(r=>setTimeout(r,600));
+          modal.style.display = 'none';
+          window.location.href = 'proje.html';
+        }
+
+        function openSavedProject(idx) {
+            const projects = JSON.parse(localStorage.getItem('saved_projects') || '[]');
+            const proj = projects[idx];
+            if (!proj) return;
+            // Projeyi webbuilder_project olarak yükle ki proje.html açınca görsün
+            localStorage.setItem('webbuilder_project', JSON.stringify({
+                html: proj.html,
+                ts: proj.ts
+            }));
+            window.location.href = 'proje.html';
+        }
+
+        function deleteSavedProject(idx) {
+            if (confirm('Bu projeyi silmek istediğinden emin misin?')) {
+                const projects = JSON.parse(localStorage.getItem('saved_projects') || '[]');
+                projects.splice(idx, 1);
+                localStorage.setItem('saved_projects', JSON.stringify(projects));
+                renderSavedItems();
+            }
+        }
+
+        function deleteCustomComponent(idx) {
+            if (confirm('Bu bileşeni silmek istediğinden emin misin?')) {
+                const components = JSON.parse(localStorage.getItem('custom_components') || '[]');
+                components.splice(idx, 1);
+                localStorage.setItem('custom_components', JSON.stringify(components));
+                renderSavedItems();
+            }
+        }
+
+        // Navigasyon
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const section = this.dataset.section;
+                showSection(section);
+                
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            // Builder her zaman F9G
+            if (sectionId === 'builder') {
+                const bF9G = document.getElementById('builderF9G');
+                if(bF9G) bF9G.style.display = 'block';
+            }
+
+            // Şablonlar bölümünde upgrade banner göster
+            if (sectionId === 'templates' && !hasF9G) {
+                document.getElementById('upgradeBanner').classList.add('show');
+            }
+
+            // Kaydedilenler bölümünde içerikleri render et
+            if (sectionId === 'saved') {
+                renderSavedItems();
+            }
+        }
+
+        // Ultra Mega Kurulum
+        function kurUltraMega() {
+            if(localStorage.getItem('ultraMega_installed') === 'true') {
+                alert('✅ Ultra Mega zaten kurulu!');
+                return;
+            }
+            // F9G her zaman aktif, Ultra Mega kurulabilir
+
+            const btn = document.getElementById('ultraMegaBtn');
+            btn.disabled = true;
+            btn.textContent = 'Kuruluyor...';
+
+            const overlay = document.getElementById('loadingOverlay');
+            const progressBar = document.getElementById('progressBar');
+            const loadingText = document.getElementById('loadingText');
+            overlay.classList.add('active');
+            loadingText.textContent = '👑 Ultra Mega Kuruluyor...';
+            progressBar.style.background = 'linear-gradient(90deg,#ff8c00,#ff0080,#a855f7)';
+
+            let progress = 0;
+            const msgs = {20:'🧩 60 bileşen yükleniyor...',40:'🎨 10 şablon hazırlanıyor...',60:'🔍 SEO motoru kuruluyor...',80:'🤖 AI sistemi başlatılıyor...',95:'✅ Neredeyse bitti...'};
+            const interval = setInterval(() => {
+                progress += 1;
+                progressBar.style.width = progress + '%';
+                if(msgs[progress]) loadingText.textContent = msgs[progress];
+                if(progress >= 100) {
+                    clearInterval(interval);
+                    loadingText.textContent = '✅ Ultra Mega kuruldu!';
+                    setTimeout(() => {
+                        overlay.classList.remove('active');
+                        progressBar.style.background = '';
+                        localStorage.setItem('ultraMega_installed','true');
+                        showUltraMegaCelebration();
+                        btn.textContent = 'Kurulu ✓';
+                        document.getElementById('ultraMegaTitle').style.animation = 'rgbTextAnim 1s linear infinite';
+                    }, 500);
+                }
+            }, 120); // 120ms × 100 = 12 saniye
+        }
+
+        function showUltraMegaCelebration() {
+            const cel = document.createElement('div');
+            cel.style.cssText = 'position:fixed;inset:0;z-index:999999;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;';
+            document.body.appendChild(cel);
+
+            const txt = document.createElement('div');
+            txt.innerHTML = '👑 Ultra Mega<br>Kuruldu!!';
+            txt.style.cssText = `position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+                font-family:-apple-system,sans-serif;font-size:clamp(32px,6vw,72px);font-weight:900;text-align:center;
+                background:linear-gradient(90deg,#ff8c00,#ff0080,#a855f7,#ff8c00);background-size:300% 100%;
+                -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+                animation:rgbTextAnim 0.8s linear infinite;line-height:1.2;
+                filter:drop-shadow(0 0 30px rgba(255,140,0,0.8));opacity:0;transition:opacity 0.3s;`;
+            cel.appendChild(txt);
+            setTimeout(() => txt.style.opacity='1', 50);
+
+            // Havai fişek
+            const colors = ['#ff8c00','#ff0080','#a855f7','#ffe000','#ffffff'];
+            for(let w=0; w<8; w++) {
+                setTimeout(() => {
+                    const x = Math.random()*window.innerWidth;
+                    const y = Math.random()*window.innerHeight*0.7;
+                    for(let i=0;i<24;i++){
+                        const p=document.createElement('div');
+                        const angle=(i/24)*360, dist=60+Math.random()*100;
+                        const color=colors[Math.floor(Math.random()*colors.length)];
+                        p.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:${3+Math.random()*5}px;height:${3+Math.random()*5}px;
+                            border-radius:50%;background:${color};pointer-events:none;z-index:999999;
+                            transition:all ${0.7+Math.random()*0.5}s ease-out;`;
+                        document.body.appendChild(p);
+                        setTimeout(()=>{p.style.transform=`translate(${Math.cos(angle*Math.PI/180)*dist}px,${Math.sin(angle*Math.PI/180)*dist}px)`;p.style.opacity='0';},50);
+                        setTimeout(()=>p.remove(),1400);
+                    }
+                }, w*350);
+            }
+
+            setTimeout(() => { txt.style.opacity='0'; setTimeout(()=>cel.remove(),500); }, 3500);
+        }
+
+        // F9G İndirme
+        function downloadF9G() {
+            // İndirme panelini aç
+            document.getElementById('downloadsPanel').classList.add('active');
+            
+            // İndirme öğesi oluştur
+            const downloadId = Date.now();
+            const newDownload = {
+                id: downloadId,
+                name: 'WebBuilder Pro F9G',
+                size: '125 MB',
+                time: 'Az önce başladı',
+                status: 'downloading',
+                statusText: 'İndiriliyor...',
+                progress: 0
+            };
+            
+            downloads.unshift(newDownload);
+            activeDownload = newDownload;
+            updateDownloadsPanel();
+            
+            // Loading overlay göster
+            const overlay = document.getElementById('loadingOverlay');
+            const progressBar = document.getElementById('progressBar');
+            const loadingText = document.getElementById('loadingText');
+            
+            overlay.classList.add('active');
+            
+            // 1 dakika = 60 saniye = 60000ms
+            // Her 600ms'de %1 artacak şekilde ayarlayalım
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                progressBar.style.width = progress + '%';
+                
+                // İndirmeler panelindeki progress'i güncelle
+                if (activeDownload) {
+                    activeDownload.progress = progress;
+                    
+                    if (progress === 25) {
+                        activeDownload.time = '45 saniye kaldı';
+                    } else if (progress === 50) {
+                        activeDownload.time = '30 saniye kaldı';
+                    } else if (progress === 75) {
+                        activeDownload.time = '15 saniye kaldı';
+                    } else if (progress === 90) {
+                        activeDownload.time = 'Neredeyse bitti...';
+                    }
+                    
+                    updateDownloadsPanel();
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    loadingText.textContent = 'Kurulum tamamlanıyor...';
+                    
+                    // İndirme tamamlandı olarak işaretle
+                    if (activeDownload) {
+                        activeDownload.status = 'completed';
+                        activeDownload.statusText = 'Tamamlandı ✓';
+                        activeDownload.time = 'Şimdi';
+                        delete activeDownload.progress;
+                        updateDownloadsPanel();
+                        activeDownload = null;
+                    }
+                    
+                    setTimeout(() => {
+                        activateF9G();
+                        overlay.classList.remove('active');
+                    }, 500);
+                }
+            }, 600); // 600ms × 100 = 60000ms = 60 saniye = 1 dakika
+        }
+
+        // F9G Aktivasyon
+        function activateF9G() {
+            // Sesi çal
+            const sound2 = document.getElementById('transitionSound2');
+            const sound1 = document.getElementById('transitionSound');
+            sound2.play().catch(() => sound1.play().catch(() => {}));
+
+            // Havai fişek + büyük yazı göster
+            showF9GCelebration();
+
+            // 4 saniye sonra asıl değişiklikleri uygula
+            setTimeout(() => {
+                hasF9G = true;
+                currentVersion = 'F9G';
+                const container = document.getElementById('appContainer');
+                container.classList.remove('version-6FF');
+                container.classList.add('version-F9G');
+                document.getElementById('currentVersion').innerHTML = 'Sürüm: F9G (Premium) ✨';
+                document.querySelectorAll('.template-locked').forEach(lock => lock.style.display = 'none');
+                document.getElementById('upgradeBanner').classList.remove('show');
+                document.getElementById('builder6FF').style.display = 'none';
+                document.getElementById('builderF9G').style.display = 'block';
+                localStorage.setItem('webbuilder_version', 'F9G');
+                const bgMusic = document.getElementById('backgroundMusic');
+                bgMusic.volume = 0.3;
+                bgMusic.play().catch(() => {});
+            }, 4000);
+        }
+
+        function showF9GCelebration() {
+            // Ana kutlama katmanı
+            const cel = document.createElement('div');
+            cel.id = 'f9gCelebration';
+            cel.style.cssText = 'position:fixed;inset:0;z-index:999999;pointer-events:none;overflow:hidden;background:transparent;';
+            document.body.appendChild(cel);
+
+            // Büyük RGB yazı
+            const txt = document.createElement('div');
+            txt.innerHTML = 'F9G Sürümüne<br>Geçiş Yaptın!!';
+            txt.style.cssText = `
+                position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+                font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+                font-size:clamp(36px,7vw,80px);font-weight:900;text-align:center;
+                background:linear-gradient(90deg,#ff0080,#ff8c00,#ffe000,#00ff88,#00cfff,#a855f7,#ff0080);
+                background-size:300% 100%;
+                -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+                animation:rgbTextSlide 1s linear infinite;
+                text-shadow:none;
+                opacity:0;
+                transition:opacity 0.4s ease;
+                line-height:1.2;
+                filter:drop-shadow(0 0 30px rgba(168,85,247,0.8));
+            `;
+            cel.appendChild(txt);
+
+            // Stil ekle
+            const st = document.createElement('style');
+            st.textContent = `
+                @keyframes rgbTextSlide{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+                @keyframes firework-rise{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(var(--rise)) scale(0.3);opacity:0}}
+                @keyframes firework-burst{0%{transform:translate(0,0) scale(0);opacity:1}80%{opacity:1}100%{transform:translate(var(--bx),var(--by)) scale(1);opacity:0}}
+                @keyframes f9g-star{0%{transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:1}100%{transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(1) rotate(var(--sr));opacity:0}}
+            `;
+            document.head.appendChild(st);
+
+            // Yazıyı göster
+            setTimeout(() => { txt.style.opacity = '1'; }, 50);
+
+            // Havai fişek fonksiyonu
+            function launchFirework(x, y) {
+                const colors = ['#ff0080','#ff8c00','#ffe000','#00ff88','#00cfff','#a855f7','#ff4444','#ffffff'];
+                const count = 28;
+                for(let i = 0; i < count; i++) {
+                    const p = document.createElement('div');
+                    const angle = (i / count) * 360;
+                    const dist = 80 + Math.random() * 120;
+                    const bx = Math.cos(angle * Math.PI/180) * dist + 'px';
+                    const by = Math.sin(angle * Math.PI/180) * dist + 'px';
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const size = 4 + Math.random() * 6;
+                    p.style.cssText = `
+                        position:absolute;left:${x}px;top:${y}px;
+                        width:${size}px;height:${size}px;border-radius:50%;
+                        background:${color};
+                        box-shadow:0 0 6px ${color};
+                        --bx:${bx};--by:${by};
+                        animation:firework-burst ${0.8 + Math.random()*0.6}s ease-out forwards;
+                        pointer-events:none;
+                    `;
+                    cel.appendChild(p);
+                    setTimeout(() => p.remove(), 1500);
+                }
+                // Parlak merkez
+                const center = document.createElement('div');
+                center.style.cssText = `
+                    position:absolute;left:${x-10}px;top:${y-10}px;
+                    width:20px;height:20px;border-radius:50%;
+                    background:white;box-shadow:0 0 20px white, 0 0 40px white;
+                    animation:firework-burst 0.3s ease-out forwards;
+                    --bx:0px;--by:0px;pointer-events:none;
+                `;
+                cel.appendChild(center);
+                setTimeout(() => center.remove(), 400);
+            }
+
+            // Yıldız konfeti
+            function launchStars() {
+                for(let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const s = document.createElement('div');
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        const sx = (Math.random()-0.5)*200+'px';
+                        const sy = (Math.random()-0.5)*200+'px';
+                        const sr = (Math.random()*720-360)+'deg';
+                        const colors2 = ['#ff0080','#ffe000','#00ff88','#00cfff','#a855f7'];
+                        s.style.cssText = `
+                            position:absolute;left:${x}px;top:${y}px;
+                            font-size:${16+Math.random()*20}px;
+                            --sx:${sx};--sy:${sy};--sr:${sr};
+                            animation:f9g-star ${0.8+Math.random()*1.2}s ease-out forwards;
+                            color:${colors2[Math.floor(Math.random()*colors2.length)]};
+                            pointer-events:none;
+                        `;
+                        s.textContent = ['⭐','✨','💥','🎆','🎇','★'][Math.floor(Math.random()*6)];
+                        cel.appendChild(s);
+                        setTimeout(() => s.remove(), 2000);
+                    }, i * 60);
+                }
+            }
+
+            // Havai fişekleri ateşle
+            const positions = [
+                [window.innerWidth*0.2, window.innerHeight*0.25],
+                [window.innerWidth*0.8, window.innerHeight*0.2],
+                [window.innerWidth*0.5, window.innerHeight*0.15],
+                [window.innerWidth*0.15, window.innerHeight*0.6],
+                [window.innerWidth*0.85, window.innerHeight*0.55],
+                [window.innerWidth*0.35, window.innerHeight*0.4],
+                [window.innerWidth*0.65, window.innerHeight*0.35],
+                [window.innerWidth*0.5, window.innerHeight*0.75],
+            ];
+            const delays = [0,300,600,900,1200,1500,1800,2200];
+            positions.forEach(([x,y], i) => {
+                setTimeout(() => launchFirework(x, y), delays[i]);
+            });
+
+            // Yıldızlar
+            setTimeout(() => launchStars(), 200);
+            setTimeout(() => launchStars(), 1000);
+            setTimeout(() => launchStars(), 2000);
+
+            // 4 saniye sonra temizle
+            setTimeout(() => {
+                txt.style.opacity = '0';
+                setTimeout(() => { cel.remove(); st.remove(); }, 500);
+            }, 3500);
+        }
+
+        // Şablon İndirme
+        function downloadTemplate(templateName) {
+            if (!hasF9G) {
+                alert('Bu şablon F9G sürümünde mevcut. İndirmeler sekmesinden F9G yi indirin!');
+                showSection('downloads');
+                return;
+            }
+            
+            // İndirmeler panelini aç
+            document.getElementById('downloadsPanel').classList.add('active');
+            
+            // İndirme öğesi oluştur
+            const downloadId = Date.now();
+            const newDownload = {
+                id: downloadId,
+                name: 'Ekip Şablonu',
+                size: '2.5 MB',
+                time: 'Az önce başladı',
+                status: 'downloading',
+                statusText: 'İndiriliyor...',
+                progress: 0
+            };
+            
+            downloads.unshift(newDownload);
+            activeDownload = newDownload;
+            updateDownloadsPanel();
+            
+            // 5 saniye indirme simülasyonu
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 20;
+                
+                if (activeDownload) {
+                    activeDownload.progress = progress;
+                    
+                    if (progress === 40) {
+                        activeDownload.time = '3 saniye kaldı';
+                    } else if (progress === 80) {
+                        activeDownload.time = '1 saniye kaldı';
+                    }
+                    
+                    updateDownloadsPanel();
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    // İndirme tamamlandı
+                    if (activeDownload) {
+                        activeDownload.status = 'completed';
+                        activeDownload.statusText = 'Tamamlandı ✓';
+                        activeDownload.time = 'Şimdi';
+                        delete activeDownload.progress;
+                        updateDownloadsPanel();
+                        activeDownload = null;
+                    }
+                    
+                    // Kilidi kaldır ve "Kullan" butonunu göster
+                    document.getElementById('lock-ekip').style.display = 'none';
+                    document.getElementById('openTemplateSection').style.display = 'block';
+                    
+                    // LocalStorage'a kaydet
+                    localStorage.setItem('ekip_template_installed', 'true');
+                    
+                    alert('✅ Ekip Şablonu başarıyla kuruldu!\n\n"Kullan" butonuna basarak düzenlemeye başlayabilirsiniz.');
+                }
+            }, 250); // 5 saniye = 250ms × 20
+        }
+
+        // Şablon Editörünü Aç
+        function openTemplateEditor() {
+            localStorage.setItem('open_template', 'ekip');
+            window.location.href = 'proje.html';
+        }
+
+        // Şablon Seçimi (eski)
+        function selectTemplate(templateName) {
+            if (!hasF9G) {
+                alert('Bu şablon F9G sürümünde mevcut. İndirmeler sekmesinden F9G yi indirin!');
+                showSection('downloads');
+                return;
+            }
+            
+            // Şablon seçildi, proje.html ye yönlendir
+            localStorage.setItem('selected_template', templateName);
+            window.location.href = 'proje.html';
+        }
+
+        // Gelişmiş Builder'a Geç
+        function openPremiumBuilder() {
+            if (!hasF9G) {
+                if (confirm('Gelişmiş builder için F9G sürümü gerekli. İndirmek ister misiniz?')) {
+                    showSection('downloads');
+                }
+                return;
+            }
+            
+            window.location.href = 'proje.html';
+        }
+
+        // Kod Önizleme
+        function previewCode() {
+            const code = document.getElementById('codeEditor').value;
+            const previewWindow = window.open('', '_blank');
+            previewWindow.document.write(code);
+            previewWindow.document.close();
+        }
+
+        // Kod Kaydetme
+        function saveCode() {
+            const code = document.getElementById('codeEditor').value;
+            const blob = new Blob([code], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'website.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+
+        // OTURUM KONTROLÜ - Token yoksa login'e gönder
+        (function(){
+            const token = localStorage.getItem('wb_token');
+            const user  = localStorage.getItem('wb_loggedIn');
+            if(!token || !user){
+                location.replace('http://127.0.0.1:8080/login.html');
+            }
+        })();
+
+        // Ultra Mega kurulum kontrolü
+        (function(){
+            if(localStorage.getItem('ultraMega_installed')==='true'){
+                const btn = document.getElementById('ultraMegaBtn');
+                if(btn){ btn.textContent='Kurulu ✓'; btn.disabled=true; }
+            }
+        })();
+
+        // Sayfa yüklendiğinde sürüm kontrolü
+        // Ultra Mega şablonları kontrolü
+        (function(){
+            const installed = localStorage.getItem('ultraMega_installed') === 'true';
+            ['tmpl-crypto','tmpl-dashboard','tmpl-mobileapp','tmpl-agency'].forEach(id => {
+                const el = document.getElementById(id);
+                if(el) {
+                    if(!installed) {
+                        el.style.opacity = '0.4';
+                        el.style.pointerEvents = 'none';
+                        el.title = 'Ultra Mega sürümü gerekli';
+                        const lock = document.createElement('div');
+                        lock.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;';
+                        lock.innerHTML = '<div style="background:rgba(0,0,0,0.8);border-radius:12px;padding:12px 20px;font-size:13px;font-weight:700;color:rgba(255,140,0,0.9);">👑 Ultra Mega Gerekli</div>';
+                        el.appendChild(lock);
+                    }
+                }
+            });
+        })();
+
+        window.addEventListener('load', () => {
+            // İLK AÇILIŞTA HER ZAMAN 6FF OLSUN
+            const isFirstTime = !localStorage.getItem('webbuilder_initialized');
+            
+            if (isFirstTime) {
+                // İlk açılış, 6FF'yi zorla
+                localStorage.setItem('webbuilder_initialized', 'true');
+                localStorage.removeItem('webbuilder_version'); // F9G varsa kaldır
+                localStorage.removeItem('ekip_template_installed'); // Şablon varsa kaldır
+            }
+            
+            const savedVersion = localStorage.getItem('webbuilder_version');
+            if (savedVersion === 'F9G') {
+                // F9G zaten yüklü, direk aktif et (animasyon olmadan)
+                hasF9G = true;
+                currentVersion = 'F9G';
+                
+                const container = document.getElementById('appContainer');
+                container.classList.remove('version-6FF');
+                container.classList.add('version-F9G');
+                
+                document.getElementById('currentVersion').innerHTML = 'Sürüm: F9G (Premium) ✨';
+                
+                document.querySelectorAll('.template-locked').forEach(lock => {
+                    lock.style.display = 'none';
+                });
+                
+                document.getElementById('upgradeBanner').classList.remove('show');
+                
+                // Website Yap bölümünü değiştir
+                document.getElementById('builder6FF').style.display = 'none';
+                document.getElementById('builderF9G').style.display = 'block';
+                
+                // Arka plan müziği başlat
+                const bgMusic = document.getElementById('backgroundMusic');
+                bgMusic.volume = 0.3;
+                
+                // Sayfa yüklendiğinde müziği başlatmak için kullanıcı etkileşimi gerekebilir
+                document.body.addEventListener('click', () => {
+                    bgMusic.play().catch(e => console.log('Müzik çalınamadı:', e));
+                }, { once: true });
+                
+                // Geçmiş indirmeyi göster
+                downloads.push({
+                    id: 1,
+                    name: 'WebBuilder Pro F9G',
+                    size: '125 MB',
+                    time: 'Önceden indirildi',
+                    status: 'completed',
+                    statusText: 'Kurulu ✓'
+                });
+                updateDownloadsPanel();
+                
+                // Şablon kurulu mu kontrol et
+                const templateInstalled = localStorage.getItem('ekip_template_installed');
+                if (templateInstalled === 'true') {
+                    document.getElementById('lock-ekip').style.display = 'none';
+                    document.getElementById('openTemplateSection').style.display = 'block';
+                    
+                    // Şablon indirmesini de göster
+                    downloads.push({
+                        id: 2,
+                        name: 'Ekip Şablonu',
+                        size: '2.5 MB',
+                        time: 'Önceden indirildi',
+                        status: 'completed',
+                        statusText: 'Kurulu ✓'
+                    });
+                    updateDownloadsPanel();
+                }
+            }
+        });
+    
+// ── MOBİL SIDEBAR ──────────────────────────────────
+function toggleMobileSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const btn = document.getElementById('hamburgerBtn');
+    const isOpen = sidebar.classList.contains('mobile-open');
+    if(isOpen) {
+        closeMobileSidebar();
+    } else {
+        sidebar.classList.add('mobile-open');
+        overlay.classList.add('show');
+        btn.textContent = '✕';
+    }
+}
+function closeMobileSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const btn = document.getElementById('hamburgerBtn');
+    sidebar.classList.remove('mobile-open');
+    overlay.classList.remove('show');
+    btn.textContent = '☰';
+}
+
+// Nav item tıklanınca mobilde sidebar kapansın
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+        if(window.innerWidth <= 768) closeMobileSidebar();
+    });
+});
+
+// Ekran boyutu değişince sidebar sıfırla
+window.addEventListener('resize', () => {
+    if(window.innerWidth > 768) {
+        document.querySelector('.sidebar').classList.remove('mobile-open');
+        document.getElementById('sidebarOverlay').classList.remove('show');
+        document.getElementById('hamburgerBtn').textContent = '☰';
+    }
+});
+
+
+function checkOrientation() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const isMobile = w <= 768 || /Android|iPhone|iPod/i.test(navigator.userAgent);
+    const isPortrait = h > w;
+    const el = document.getElementById('rotateWarning');
+    if(!el) return;
+    if(isMobile && isPortrait) { el.classList.add('show'); }
+    else { el.classList.remove('show'); }
+}
+checkOrientation();
+window.addEventListener('resize', checkOrientation);
+window.addEventListener('orientationchange', () => setTimeout(checkOrientation, 300));
+
+</script>
+</body>
+</html>
+
+        // OYUN RENDER KODU
+        const originalRenderSaved = renderSavedItems;
+        renderSavedItems = function() {
+            originalRenderSaved();
+            
+            // OYUNLAR
+            const games = JSON.parse(localStorage.getItem('saved_games') || '[]');
+            const gamesDiv = document.getElementById('savedGames');
+            
+            if (games.length > 0) {
+                gamesDiv.innerHTML = games.map((game, idx) => {
+                    const tarih = new Date(game.ts).toLocaleDateString('tr-TR', {day:'2-digit',month:'long',year:'numeric'});
+                    const saat = new Date(game.ts).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+                    const assetCount = game.assets ? game.assets.length : 0;
+                    return `
+                    <div style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(139,92,246,0.15));border:1px solid rgba(16,185,129,0.35);border-radius:14px;overflow:hidden;transition:all 0.2s;cursor:pointer;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(16,185,129,0.7)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(16,185,129,0.35)'">
+                        <div onclick="openSavedGame(${idx})" style="background:linear-gradient(135deg,#10b981,#8b5cf6,#ec4899);height:110px;display:flex;align-items:center;justify-content:center;font-size:46px;">🎮</div>
+                        <div style="padding:14px;">
+                            <div style="font-size:15px;font-weight:800;color:white;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${game.name}</div>
+                            <div style="font-size:11px;color:rgba(16,185,129,0.8);margin-bottom:4px;">${tarih} · ${saat}</div>
+                            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px;">🎨 ${assetCount} asset</div>
+                            <div style="display:flex;gap:7px;">
+                                <button onclick="event.stopPropagation();openSavedGame(${idx})" style="flex:1;background:linear-gradient(135deg,#10b981,#8b5cf6);border:none;color:white;padding:8px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">🎮 Aç</button>
+                                <button onclick="event.stopPropagation();deleteSavedGame(${idx})" style="background:rgba(239,68,68,0.25);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;padding:8px 10px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">🗑️</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            } else {
+                gamesDiv.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:70px 20px;background:rgba(16,185,129,0.05);border:2px dashed rgba(16,185,129,0.2);border-radius:14px;">
+                        <div style="font-size:56px;margin-bottom:16px;">🎮</div>
+                        <div style="font-size:18px;font-weight:700;color:white;margin-bottom:8px;">Henüz kaydedilmiş oyun yok</div>
+                        <div style="font-size:13px;color:rgba(255,255,255,0.5);">8088FJ'de <b style="color:#10b981">💾 Kaydet</b> butonuna bas</div>
+                    </div>`;
+            }
+        };
+
+        function openSavedGame(idx) {
+            const games = JSON.parse(localStorage.getItem('saved_games') || '[]');
+            const game = games[idx];
+            if (!game) return;
+            localStorage.setItem('game_to_load', JSON.stringify(game));
+            window.location.href = 'game-builder-8088FJ-ULTIMATE.html';
+        }
+
+        function deleteSavedGame(idx) {
+            if (confirm('Bu oyunu silmek istediğinden emin misin?')) {
+                const games = JSON.parse(localStorage.getItem('saved_games') || '[]');
+                games.splice(idx, 1);
+                localStorage.setItem('saved_games', JSON.stringify(games));
+                renderSavedItems();
+            }
+        }
+
+        // TÜM TIKLAMA SESİ
+        document.addEventListener('click', function() {
+            const clickSound = new Audio('tiklama.mp3');
+            clickSound.volume = 0.3;
+            clickSound.play().catch(() => {});
+        });

@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Orbitron:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #6d28d9, #db2777);
+}
+
+/* RGB Glow Animations & Backdrops */
+@keyframes rgbGlow {
+  0% { border-color: #f43f5e; box-shadow: 0 0 15px rgba(244, 63, 94, 0.25); }
+  25% { border-color: #a855f7; box-shadow: 0 0 15px rgba(168, 85, 247, 0.25); }
+  50% { border-color: #06b6d4; box-shadow: 0 0 15px rgba(6, 182, 212, 0.25); }
+  75% { border-color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.25); }
+  100% { border-color: #f43f5e; box-shadow: 0 0 15px rgba(244, 63, 94, 0.25); }
+}
+
+@keyframes rgbText {
+  0% { color: #f43f5e; text-shadow: 0 0 8px rgba(244, 63, 94, 0.4); }
+  25% { color: #06b6d4; text-shadow: 0 0 8px rgba(6, 182, 212, 0.4); }
+  50% { color: #10b981; text-shadow: 0 0 8px rgba(16, 185, 129, 0.4); }
+  75% { color: #a855f7; text-shadow: 0 0 8px rgba(168, 85, 247, 0.4); }
+  100% { color: #f43f5e; text-shadow: 0 0 8px rgba(244, 63, 94, 0.4); }
+}
+
+@keyframes rgbBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rgbLaserX {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes rgbLaserY {
+  0% { background-position: 50% 0%; }
+  100% { background-position: 50% 200%; }
+}
+
+.animate-rgb-glow {
+  animation: rgbGlow 6s infinite ease-in-out;
+}
+
+.animate-rgb-text {
+  animation: rgbText 8s infinite linear;
+}
+
+.rgb-gradient-bg {
+  background: linear-gradient(-45deg, #ff0055, #ff5500, #ffcc00, #33ff00, #00ffcc, #0055ff, #9900ff, #ff00aa) !important;
+  background-size: 400% 400% !important;
+  animation: rgbBackground 2.5s linear infinite !important;
+}
+
+/* Beautiful color-shifting theme for panels */
+.rgb-panel-bg {
+  background: linear-gradient(135deg, #0e0520, #04121f, #021410, #170418);
+  background-size: 300% 300%;
+  animation: rgbBackground 10s ease infinite;
+}
+
+/* A nested active element style for RGB background items */
+.rgb-panel-inner {
+  background: linear-gradient(135deg, rgba(30, 15, 60, 0.4), rgba(10, 30, 50, 0.4), rgba(5, 30, 20, 0.4), rgba(35, 10, 40, 0.4));
+  background-size: 300% 300%;
+  animation: rgbBackground 8s ease infinite;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hover-glow effects */
+.hover-rgb-glow:hover {
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.3), 0 0 5px rgba(6, 182, 212, 0.3);
+  transform: scale(1.02);
+  border-color: rgba(168, 85, 247, 0.5);
+}
+
+/* Beautiful custom RGB lasers bordering our main modules */
+.rgb-border-bottom {
+  position: relative;
+}
+.rgb-border-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f43f5e, #a855f7, #06b6d4, #10b981, #f43f5e);
+  background-size: 200% auto;
+  animation: rgbLaserX 4s linear infinite;
+  z-index: 50;
+}
+
+.rgb-border-right {
+  position: relative;
+}
+.rgb-border-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #f43f5e, #a855f7, #06b6d4, #10b981, #f43f5e);
+  background-size: auto 200%;
+  animation: rgbLaserY 4s linear infinite;
+  z-index: 50;
+}
+
+.rgb-border-left {
+  position: relative;
+}
+.rgb-border-left::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #f43f5e, #a855f7, #06b6d4, #10b981, #f43f5e);
+  background-size: auto 200%;
+  animation: rgbLaserY 4s linear infinite;
+  z-index: 50;
+}
+
+/* Beautiful cyber-panel selector border glow button */
+.rgb-glow-button {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2));
+  border: 1px solid rgba(236, 72, 153, 0.4);
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.2);
+  transition: all 0.3s;
+}
+.rgb-glow-button:hover {
+  border-color: rgba(6, 182, 212, 0.8);
+  box-shadow: 0 0 16px rgba(6, 182, 212, 0.5);
+  transform: translateY(-1px);
+}
+
+/* GLOBAL RGB OVERRIDES FOR ALL BLACK & DARK ZINC PANELS, BACKGROUNDS, AND SIDEBARS (ONLY ACTIVE IN RGB MODE!) */
+
+@keyframes rgbBackgroundShift {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+@keyframes rgbHueRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes rgbGlowBorder {
+  0% { border-color: #ff0000 !important; box-shadow: 0 0 18px rgba(255, 0, 0, 0.85), inset 0 0 8px rgba(255, 0, 0, 0.4) !important; }
+  16% { border-color: #ffaa00 !important; box-shadow: 0 0 18px rgba(255, 170, 0, 0.85), inset 0 0 8px rgba(255, 170, 0, 0.4) !important; }
+  33% { border-color: #33ff00 !important; box-shadow: 0 0 18px rgba(51, 255, 0, 0.85), inset 0 0 8px rgba(51, 255, 0, 0.4) !important; }
+  50% { border-color: #00ffcc !important; box-shadow: 0 0 18px rgba(0, 255, 204, 0.85), inset 0 0 8px rgba(0, 255, 204, 0.4) !important; }
+  66% { border-color: #0055ff !important; box-shadow: 0 0 18px rgba(0, 85, 255, 0.85), inset 0 0 8px rgba(0, 85, 255, 0.4) !important; }
+  83% { border-color: #9900ff !important; box-shadow: 0 0 18px rgba(153, 0, 255, 0.85), inset 0 0 8px rgba(153, 0, 255, 0.4) !important; }
+  100% { border-color: #ff0000 !important; box-shadow: 0 0 18px rgba(255, 0, 0, 0.85), inset 0 0 8px rgba(255, 0, 0, 0.4) !important; }
+}
+
+/* 1. Main Background Layer: Animated dynamic full-scale hardware-accelerated fluid flow */
+.mode-rgb {
+  position: relative !important;
+  z-index: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.mode-rgb::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(135deg, #ff0055, #ff5500, #ffcc00, #33ff00, #00ffcc, #0055ff, #9900ff, #ff00aa) !important;
+  background-size: 400% 400% !important;
+  animation: rgbBackgroundShift 6s linear infinite, rgbHueRotate 8s linear infinite !important;
+  z-index: -20 !important;
+  pointer-events: none !important;
+}
+
+/* 2. Premium frosted glassy layers for sidebars & layout panels, allowing background rainbow flow to show through clean */
+.mode-rgb .rgb-panel-bg,
+.mode-rgb .bg-zinc-950,
+.mode-rgb .bg-zinc-900,
+.mode-rgb .bg-zinc-950\/95,
+.mode-rgb .bg-zinc-950\/80,
+.mode-rgb .sub-panel-rgb,
+.mode-rgb .sidebar-bg {
+  background: rgba(8, 4, 18, 0.82) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 2px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* 3. The main page workspace canvas frame under RGB Mode gets a striking transparent glass backdrop */
+.mode-rgb #pageCanvas {
+  background: rgba(12, 6, 25, 0.78) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 3px solid rgba(255, 255, 255, 0.25) !important;
+  animation: rgbGlowBorder 5s linear infinite !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* 4. Canvas Section Wrappers & Content Previews inside the Canvas */
+.mode-rgb .saas-hero,
+.mode-rgb .testimonials,
+.mode-rgb .tech-hero,
+.mode-rgb .barbershop,
+.mode-rgb .gym,
+.mode-rgb .video,
+.mode-rgb .liveclock,
+.mode-rgb .countdown,
+.mode-rgb .placeholder-area,
+.mode-rgb .videoplayer,
+.mode-rgb .testimonialcarousel,
+.mode-rgb .typewritertext,
+.mode-rgb [class*="saas-hero"],
+.mode-rgb [class*="tech-hero"] {
+  background: rgba(22, 11, 45, 0.9) !important;
+  border-width: 3px !important;
+  border-style: solid !important;
+  border-image: none !important;
+  animation: rgbGlowBorder 3s linear infinite !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* 5. Sidebar Draggable modules, Button items, small cards, tool panels */
+.mode-rgb .group.cursor-pointer,
+.mode-rgb .grid > .p-3,
+.mode-rgb .bg-zinc-900\/60,
+.mode-rgb .bg-zinc-900\/30,
+.mode-rgb .bg-zinc-950\/20,
+.mode-rgb .bg-zinc-950\/60,
+.mode-rgb .bg-zinc-850,
+.mode-rgb .bg-zinc-800,
+.mode-rgb [class*="bg-zinc-8"],
+.mode-rgb [class*="bg-zinc-9"],
+.mode-rgb .bg-black {
+  background: rgba(18, 10, 32, 0.85) !important;
+  border: 2px solid rgba(255, 255, 255, 0.15) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.mode-rgb .group.cursor-pointer:hover,
+.mode-rgb .grid > .p-3:hover {
+  background: rgba(30, 15, 55, 0.98) !important;
+  transform: translateY(-3px) scale(1.03) !important;
+  border-color: #00ffff !important;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.75), inset 0 0 10px rgba(0, 255, 255, 0.2) !important;
+}
+
+/* 6. Control Panel Input boxes, selectors, option cards, configuration fields */
+.mode-rgb input[type="text"],
+.mode-rgb input[type="datetime-local"],
+.mode-rgb textarea,
+.mode-rgb select {
+  background: rgba(8, 4, 16, 0.95) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+  transition: all 0.2s ease !important;
+  font-weight: bold !important;
+}
+
+.mode-rgb input[type="text"]:focus,
+.mode-rgb input[type="datetime-local"]:focus,
+.mode-rgb textarea:focus,
+.mode-rgb select:focus {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 1), inset 0 0 12px rgba(255, 255, 255, 0.4) !important;
+  outline: none !important;
+  transform: scale(1.02) !important;
+}
+
+/* 7. Hover lifts and glows on workspace buttons to keep interfaces highly active */
+.mode-rgb button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.mode-rgb button:hover {
+  transform: translateY(-2px) scale(1.04) !important;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5) !important;
+  border-color: #ffffff !important;
+}
+
+/* 8. Synchronized glows for dividing lines, rails, and panels */
+.mode-rgb .border-zinc-800,
+.mode-rgb .border-zinc-850,
+.mode-rgb .border-zinc-900,
+.mode-rgb .border-zinc-950,
+.mode-rgb .border-transparent {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  animation: rgbGlowBorder 4s linear infinite !important;
+}
+
+
